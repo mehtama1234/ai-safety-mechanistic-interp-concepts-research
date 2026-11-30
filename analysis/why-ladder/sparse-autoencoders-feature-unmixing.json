@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:safety-sparse-autoencoders",
+  "title": "Why Sparse Overcomplete Dictionaries Unmix Tangled Activations Into Clean Features",
+  "kind": "course_lecture",
+  "provenance": {
+    "source": "raw-material/sources/harvard-cs2881-home.html",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "70ad6df9a917fcdafbd83415bb8379d9cf73648697a418371d724af3c116ffec"
+  },
+  "why_ladder": {
+    "what_changed": "Sparse autoencoders project a dense N-dimensional activation vector up into a much wider sparse dictionary (M >> N) trained to reconstruct the activation using only a few active dictionary atoms.",
+    "why_it_helps": "Enforcing sparsity in an overcomplete basis reverses superposition, pulling apart tangled polysemantic directions into monosemantic human-readable features.",
+    "why_that_matters": "Unmixing latent directions lets auditors detect and steer specific concepts (like deception or refusal) that are invisible at the single-neuron level.",
+    "fundamental_limit": "information",
+    "simple_picture": "Separating a blended orchestra recording back into individual violin, trumpet, and drum tracks by assuming only a few instruments play notes at any split second.",
+    "disproof_test": "If the sparse dictionary has high reconstruction error, important model computation is leaking through the uncaptured residual and the extracted features miss the real mechanism."
+  },
+  "mml": {
+    "question_and_purpose": "How can you untangle a mixed chord of signals back into individual clean ideas?",
+    "everyday_words": [
+      "mix",
+      "wide",
+      "few",
+      "clean",
+      "leftover"
+    ],
+    "layer_1_plain_answer": "When many rare ideas are squeezed into a narrow mix, no single wire is clean. Expanding that mix back into a wide list of switches while forcing only a few switches to turn on at once pulls the hidden ideas apart. Checking the leftover error tells you how much of the real signal was captured.",
+    "answer_changing_condition": "If too few switches are allowed or the leftover error stays large, critical hidden work slips past unseen.",
+    "familiar_situation": "Breaking a crowded soup flavor down into a pantry of 500 spices under the rule that any single dish only uses 5 or 6 of them.",
+    "what_analogy_does_not_preserve": "Spices are fixed physical ingredients, whereas sparse dictionary features can split or merge depending on dictionary width and sparsity penalty.",
+    "transfer": {
+      "unfamiliar_puzzle": "A factory records 10 vibration sensors from 60 different motor bearings, where only 2 bearings ever rattle at once. How can an overcomplete sparse decomposition isolate which bearing is failing?",
+      "same_mechanism_note": "Sparse overcomplete recovery unmixes low-dimensional measurements into sparse high-dimensional physical causes."
+    },
+    "rubric": {
+      "strong": "Proposes an overcomplete sparse dictionary (60+ atoms) reconstructing the 10-sensor stream with few active atoms, while monitoring reconstruction residual.",
+      "partial": "Suggests separating the 10 sensors into more components without requiring sparsity or checking reconstruction error.",
+      "misconception": "Thinks a standard orthogonal rotation (like PCA) can recover 60 features from 10 sensors."
+    },
+    "precise_terms": [
+      {
+        "term": "Sparse Autoencoder (SAE)",
+        "plain_meaning": "An overcomplete encoder-decoder penalized to activate only a few dictionary features per input."
+      },
+      {
+        "term": "Reconstruction fidelity",
+        "plain_meaning": "How closely substituting the sparse reconstruction back into the model preserves the original outputs."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/harvard-cs2881-home.html: Interpretability and sparse feature extraction"
+      ],
+      "evidence_boundaries": "SAEs are unsupervised dictionaries; feature labels still require causal intervention tests to confirm functional role.",
+      "verification_script": "experiments/run_all.py"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

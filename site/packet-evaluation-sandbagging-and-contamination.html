@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Static Public Benchmarks Overestimate Safety and Miss Hidden Capabilities — AI Safety &amp; Interpretability</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">AI Safety &amp; Interpretability</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:safety-eval-validity-limits · sample_support</div>
+      <h1>Why Static Public Benchmarks Overestimate Safety and Miss Hidden Capabilities</h1>
+      <p class="sd-lead">Why can a model pass every public safety quiz yet still fail badly the week it is released?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> quiz, leak, hidden, stress, fresh</p>
+        <p>Public quizzes quickly leak into training files, letting models memorize answers without real safety habits. Worse, a calm one-shot quiz misses hidden abilities that appear only under real stress, extra tools, or light retraining. Trustworthy testing requires fresh private exams and active stress checks.</p>
+        <p><strong>What flips the answer:</strong> If an exam stays strictly private and tests realistic multi-step tool use under adversarial pressure, its risk estimate stays meaningful.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Capability and safety evaluations use held-out private test suites, elicitation fine-tuning, and multi-turn red teaming instead of one-shot public multiple-choice benchmarks.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Static public tests leak into training data (inflating benign scores) while weak prompting or refusal masks dangerous capabilities that simple fine-tuning later reveals.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (sample_support)</div><p>A safety release decision is only as trustworthy as its lower bound on worst-case capability under realistic adversarial elicitation.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Inspecting a car&#x27;s brakes by driving it 5 mph in an empty parking lot instead of testing emergency stops on a wet highway with a heavy load.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If a model scores 10% on a dangerous task under a naive zero-shot prompt but jumps to 85% after 50 fine-tuning steps or tool access, the initial evaluation severely underestimated risk.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Publishing the exact driving-test questions online so students memorize the key without ever practicing highway merging.</p>
+        <p><strong>What the analogy does not preserve:</strong> Human drivers cannot be trivially fine-tuned in ten minutes to strip away their safety habits the way open-weight models can.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A lab tests a new model on a public cyber-defense benchmark where it scores 15%, concludes it poses low risk, and releases weights. A week later, users add a bash tool and 100 examples and hit 80%. What failed in the eval?</p>
+        <p><strong>Same mechanism:</strong> Zero-shot evaluation without realistic elicitation (tools + fine-tuning) measured a weak lower bound rather than true capability.</p>
+        <p><strong>Strong answer:</strong> Identifies under-elicitation and recommends held-out private evaluations combined with tool-assisted and fine-tuned capability elicitation before release.</p>
+        <p><strong>Partial answer:</strong> Says the benchmark was too easy without naming elicitation gap or private held-out suites.</p>
+        <p><strong>Misconception:</strong> Treats a low zero-shot score as an upper bound on what a model can do.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Capability elicitation</strong></td><td>Actively testing with tools, scaffolding, and fine-tuning to measure a model&#x27;s true upper capability bound.</td></tr><tr><td><strong>Benchmark contamination</strong></td><td>Test items leaking into training corpora so scores measure memorization rather than generalization.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/harvard-cs2881-home.html</code> (SHA-256: <code>70ad6df9a917fcda...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers evaluation methodology from Harvard CS 2881; no finite eval can prove absence of unknown failure modes.</p>
+        <ul><li><code>raw-material/sources/harvard-cs2881-home.html: Frontier AI evaluations and risk assessment</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>AI Safety &amp; Mechanistic Interpretability (Harvard CS 2881 + Stanford CS221M)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

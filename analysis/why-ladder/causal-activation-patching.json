@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:safety-causal-activation-patching",
+  "title": "Why Swapping Internal States Proves Causation Where Correlation Probes Fail",
+  "kind": "course_lecture",
+  "provenance": {
+    "source": "raw-material/sources/harvard-cs2881-home.html",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "70ad6df9a917fcdafbd83415bb8379d9cf73648697a418371d724af3c116ffec"
+  },
+  "why_ladder": {
+    "what_changed": "Activation patching copies a specific hidden state from a clean run into a corrupted run (and vice versa) and measures how much the final output flips back.",
+    "why_it_helps": "Direct counterfactual intervention distinguishes components that merely carry correlated information from components that actually drive the downstream decision.",
+    "why_that_matters": "A linear probe can achieve 99% accuracy reading a feature that the network completely ignores when generating its answer.",
+    "fundamental_limit": "information",
+    "simple_picture": "Testing which breaker controls the kitchen light by actually flipping switches one by one instead of just noticing which breakers feel warm.",
+    "disproof_test": "If two parallel backup circuits compute the same answer, patching only one circuit shows a tiny output change even though both circuits are real causal paths."
+  },
+  "mml": {
+    "question_and_purpose": "How can you tell whether a model actually uses a pattern you spotted inside it, rather than just carrying it along as a bystander?",
+    "everyday_words": [
+      "swap",
+      "flip",
+      "bystander",
+      "driver",
+      "backup"
+    ],
+    "layer_1_plain_answer": "Spotting a pattern inside a model only proves the signal is present, not that it drives the output. To separate a real driver from a passive bystander, swap that internal part between two contrasting runs and watch whether the answer flips. If the answer flips reliably, that part plays a real causal role.",
+    "answer_changing_condition": "If a second backup wire computes the exact same answer in parallel, swapping only one wire hides its role until both are tested together.",
+    "familiar_situation": "Swapping a suspected faulty spark plug from a working engine into a stalling engine to prove it actually causes the stall.",
+    "what_analogy_does_not_preserve": "Engines have cleanly modular replaceable parts, whereas neural activations can move off-distribution when patched from an unrelated prompt, creating artificial breakdowns.",
+    "transfer": {
+      "unfamiliar_puzzle": "An auditor trains a classifier on layer-8 activations and predicts a loan model's zip code with 95% accuracy, then concludes the model discriminates by zip code. What causal test is missing?",
+      "same_mechanism_note": "Observational probing detects correlation; counterfactual patching tests whether altering the zip-code direction actually changes the loan decision."
+    },
+    "rubric": {
+      "strong": "Distinguishes observational probing from causal intervention and proposes patching/ablating the zip-code subspace while checking for backup paths.",
+      "partial": "Says correlation is not causation without proposing an internal counterfactual swap test.",
+      "misconception": "Treats high probe accuracy as proof that the model uses that feature in its decision."
+    },
+    "precise_terms": [
+      {
+        "term": "Activation patching (causal mediation)",
+        "plain_meaning": "Swapping hidden activations between clean and corrupted runs to measure direct causal effect on outputs."
+      },
+      {
+        "term": "Backup circuit (hydra effect)",
+        "plain_meaning": "Redundant downstream components that compensate when a primary circuit is ablated."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/harvard-cs2881-home.html: Causal interpretability and probing vs intervention"
+      ],
+      "evidence_boundaries": "Covers counterfactual patching mechanics; off-distribution patches can break downstream layers artificially.",
+      "verification_script": "experiments/run_all.py"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

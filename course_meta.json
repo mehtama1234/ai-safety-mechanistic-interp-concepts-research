@@ -1,0 +1,10 @@
+{
+  "title": "AI Safety & Mechanistic Interpretability (Harvard CS 2881 + Stanford CS221M)",
+  "short_title": "AI Safety & Interpretability",
+  "institution": "Harvard / Stanford",
+  "term": "2025\u20132026 Editions",
+  "official_url": "https://boazbk.github.io/mltheoryseminar/",
+  "hero_question": "How can we inspect what a neural network actually computes and catch unsafe behavior before deployment?",
+  "hero_answer": "Neurons pack overlapping features in superposition; causal interventions, sparse feature dictionaries, red-team defense-in-depth, and scalable oversight separate real circuits from plausible stories.",
+  "source_count": 1
+}

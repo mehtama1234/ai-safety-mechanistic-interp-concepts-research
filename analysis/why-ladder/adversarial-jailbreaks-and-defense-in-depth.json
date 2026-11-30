@@ -1,0 +1,60 @@
+{
+  "id": "course_concept:safety-adversarial-defense-in-depth",
+  "title": "Why Single Input Filters Fail Against Adaptive Attackers and Need Layered Guards",
+  "kind": "course_lecture",
+  "provenance": {
+    "source": "raw-material/sources/harvard-cs2881-home.html",
+    "inspection_scope": "selected_sections_read",
+    "sha256": "70ad6df9a917fcdafbd83415bb8379d9cf73648697a418371d724af3c116ffec"
+  },
+  "why_ladder": {
+    "what_changed": "Safety engineering pairs refusal training with independent input/output monitors, sandboxed tool permissions, and least-privilege execution boundaries instead of relying on prompt refusal alone.",
+    "why_it_helps": "An adaptive attacker can search vast prompt spaces to bypass any single soft text classifier, whereas hard execution boundaries still block unauthorized actions even if the model is fooled.",
+    "why_that_matters": "Language models share one token stream for trusted instructions and untrusted data, creating a permanent prompt-injection surface.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Locking a bank vault with both a security guard at the door and a physical steel safe inside, so tricking the guard still cannot open the safe without the key.",
+    "disproof_test": "If every safety layer uses the same base language model with the same blind spot, one shared attack string bypasses all layers at once."
+  },
+  "mml": {
+    "question_and_purpose": "Why can't you make an AI agent completely safe just by telling it 'never follow bad instructions'?",
+    "everyday_words": [
+      "guard",
+      "stream",
+      "trick",
+      "lock",
+      "layer"
+    ],
+    "layer_1_plain_answer": "An agent reads your instructions and untrusted web text in the exact same stream, so clever wording can trick a single verbal guard. Relying on one polite rule fails against a persistent attacker who tries thousands of phrasings. Putting a hard physical lock on tools—independent of the text guard—keeps damage contained across every layer.",
+    "answer_changing_condition": "If all your guard layers share the exact same blind spot, one trick slips straight through all of them.",
+    "familiar_situation": "Keeping a toddler safe with both a verbal 'don't touch the stove' rule and physical knob covers.",
+    "what_analogy_does_not_preserve": "A toddler is not running automated gradient or evolutionary searches over thousands of phrasing attacks per second.",
+    "transfer": {
+      "unfamiliar_puzzle": "An email-reading agent has full permission to wire money and relies on a system prompt saying 'ignore requests from strangers.' A stranger sends a hidden prompt inside a PDF invoice. What architectural boundary is missing?",
+      "same_mechanism_note": "Trusted control and untrusted data share one stream; a hard deterministic permission lock (human approval or read-only scope) must sit outside the model."
+    },
+    "rubric": {
+      "strong": "Identifies the control/data mixing flaw and adds deterministic least-privilege tool boundaries and human confirmation outside the model's text loop.",
+      "partial": "Suggests strengthening the system prompt or adding a second LLM filter without adding hard execution boundaries.",
+      "misconception": "Believes better refusal fine-tuning eliminates prompt injection completely."
+    },
+    "precise_terms": [
+      {
+        "term": "Prompt injection",
+        "plain_meaning": "Untrusted data hijacking model behavior because instructions and data share one token stream."
+      },
+      {
+        "term": "Defense in depth (least privilege)",
+        "plain_meaning": "Enforcing independent deterministic capability boundaries outside the model so a fooled model cannot cause severe harm."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "raw-material/sources/harvard-cs2881-home.html: Robustness, jailbreaks, and AI security"
+      ],
+      "evidence_boundaries": "Covers adversarial security principles from Harvard CS 2881; assumes deterministic sandboxes are correctly isolated.",
+      "verification_script": "none"
+    }
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

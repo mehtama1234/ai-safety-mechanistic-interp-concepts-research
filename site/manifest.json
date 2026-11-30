@@ -1,0 +1,14 @@
+{
+  "files": {
+    "experiments.html": "0c94840f2fdda54485a1ade09c5d1967b33ce43d99990c97d39fb498ab94682b",
+    "index.html": "df21480f7156192d61bcb278b822dbebf2eeef1d3a0d094c58e19a8f1e766c48",
+    "packet-adversarial-jailbreaks-and-defense-in-depth.html": "0fc1587ea37a7de75880fa082b742946db435c5955e615ca768e2c6bd3933b25",
+    "packet-causal-activation-patching.html": "6ac91da747e47f63a952c3dcada1d3a6ea1cd13890c1370a0ce63e29730778a1",
+    "packet-evaluation-sandbagging-and-contamination.html": "49983d0c30d2dc1bacd0ace8801027716c2e8e132da354f2d0c09f771eab4548",
+    "packet-scalable-oversight-verification-asymmetry.html": "a1a5dde2855af18d17632db6cb7c15e5236c6777cc73a7bbb44c5d91b3bc6df9",
+    "packet-sparse-autoencoders-feature-unmixing.html": "f3d8c52d290645ec74f897ed9fcb849b1ad22f97bc3874c977bd6b13bab4afd6",
+    "packet-superposition-and-polysemanticity.html": "d11ab29827bbed7bdd4310d324fa17896af95b6bc1c1b5d65d393cd0ed6e7ccc",
+    "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f",
+    "sources.html": "8af5f7bbd55c4a8a1790cb32e611e1bb0ceda803da59a52980b06d88eb07b96a"
+  }
+}

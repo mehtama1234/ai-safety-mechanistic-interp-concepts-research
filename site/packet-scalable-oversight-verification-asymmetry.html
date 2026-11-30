@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Checking a Structured Debate Can Stay Easy Even When Solving Is Hard — AI Safety &amp; Interpretability</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">AI Safety &amp; Interpretability</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:safety-scalable-oversight · information</div>
+      <h1>Why Checking a Structured Debate Can Stay Easy Even When Solving Is Hard</h1>
+      <p class="sd-lead">How can a human judge reliably grade an assistant that knows more about a complex topic than the judge does?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> check, flaw, two, judge, persuade</p>
+        <p>Checking one narrow claimed flaw is often much easier than writing a whole complex answer from scratch. Putting two competing assistants in front of a judge lets each side point straight to the other side&#x27;s weakest step. The judge then only has to check that single highlighted step.</p>
+        <p><strong>What flips the answer:</strong> If it is easier to persuade a judge with smooth tricks than to prove a subtle flaw, the stronger debater wins even when wrong.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Scalable oversight protocols (debate, recursive decomposition, prover-verifier games) force strong models to expose short checkable sub-claims or critique each other for a weaker human judge.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>When finding a flaw is easier than producing the whole solution from scratch, adversarial critique surfaces hidden errors that a weak judge would never spot alone.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (information)</div><p>As AI tasks surpass human speed and domain depth, naive human reading of long outputs breaks down unless verification scales faster than generation.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>A jury that cannot run a forensic lab itself still uncovering a forged document when an opposing lawyer zooms straight to the mismatched ink date.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If convincing rhetoric is easier to generate than refutation on a given topic, adversarial debate rewards the more persuasive liar instead of the truthful side.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> A homeowner who cannot build a roof still catching a bad contractor when a second inspector points a flashlight directly at a cracked beam.</p>
+        <p><strong>What the analogy does not preserve:</strong> A cracked wooden beam is physically visible once lit, whereas subtle errors in long proofs or code may still remain too technical for an unaided judge to verify.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A non-specialist manager must approve a 5,000-line security patch written by an AI agent. Why does having a second adversarial AI hunt for exploit inputs help more than reading all 5,000 lines top to bottom?</p>
+        <p><strong>Same mechanism:</strong> Exploiting verification asymmetry turns a massive global audit into checking one concrete counterexample.</p>
+        <p><strong>Strong answer:</strong> Explains generation-vs-verification asymmetry and shows how adversarial critique surfaces checkable counterexamples, while noting the persuasion failure mode.</p>
+        <p><strong>Partial answer:</strong> Suggests using a second AI reviewer without explaining verification asymmetry or failure conditions.</p>
+        <p><strong>Misconception:</strong> Assumes two models debating always converge to the truth regardless of judge calibration.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Scalable oversight</strong></td><td>Protocols that let weaker judges supervise stronger models by decomposing or adversarially checking claims.</td></tr><tr><td><strong>Prover-verifier asymmetry</strong></td><td>The gap where verifying a short witness or counterexample is much cheaper than solving the problem from scratch.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/harvard-cs2881-home.html</code> (SHA-256: <code>70ad6df9a917fcda...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers theoretical and empirical oversight protocols from Harvard CS 2881; real-world persuasion gaps remain an open research problem.</p>
+        <ul><li><code>raw-material/sources/harvard-cs2881-home.html: Oversight, alignment, and evaluation</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>AI Safety &amp; Mechanistic Interpretability (Harvard CS 2881 + Stanford CS221M)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Models Pack More Features Than Neurons Using Almost-Orthogonal Directions — AI Safety &amp; Interpretability</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">AI Safety &amp; Interpretability</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:safety-superposition-polysemanticity · information</div>
+      <h1>Why Models Pack More Features Than Neurons Using Almost-Orthogonal Directions</h1>
+      <p class="sd-lead">Why does a single neuron often light up for both cat ears and French verbs instead of one clean idea?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> room, rare, share, clash, angle</p>
+        <p>A model tracks far more ideas than it has room for separate wires. Because most ideas are rare and almost never happen together, the model lets them share wires along nearly right-angle directions. That packing causes tiny clash noise that a cutoff easily cleans up, so each wire looks mixed.</p>
+        <p><strong>What flips the answer:</strong> If many ideas happen at the exact same moment, sharing wires creates heavy clash and forces the model to dedicate separate wires.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Superposition analysis explains why individual neurons fire for unrelated concepts: models pack M &gt;&gt; N sparse features as nearly perpendicular directions in N-dimensional activation space.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>When features are rarely active at the same time, packing extra nearly perpendicular directions represents far more concepts with tiny cross-talk that nonlinearities filter out.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (information)</div><p>Inspecting single neurons one by one fails to reveal clean concepts because true concepts live along shared directions across many neurons.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Assigning five rare radio clubs to share three overlapping frequencies because almost never do two clubs broadcast at the exact same minute.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If all M features fire densely at the same time, cross-talk interference destroys reconstruction and forces the model back to at most N orthogonal features.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Booking ten rarely used student clubs into three seminar rooms because two clubs almost never meet on the same evening.</p>
+        <p><strong>What the analogy does not preserve:</strong> Clubs never overlap smoothly in linear combinations, whereas neural features add linearly as vectors and rely on a nonlinear threshold to suppress small cross-talk.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> An audio engineer tries to store 200 sparse alarm tones inside 40 sensor channels. Why can almost-perpendicular tone vectors work when only 2 alarms ever sound at once, and what breaks if 50 alarms fire together?</p>
+        <p><strong>Same mechanism:</strong> High-dimensional near-orthogonality allows compressed superposition of sparse signals until simultaneous density overwhelms interference.</p>
+        <p><strong>Strong answer:</strong> Explains sparse near-orthogonal packing in 40D space (Johnson-Lindenstrauss geometry) and predicts interference collapse when 50 alarms sound simultaneously.</p>
+        <p><strong>Partial answer:</strong> Says 200 tones can share 40 channels when rare without explaining near-orthogonal directions or dense interference.</p>
+        <p><strong>Misconception:</strong> Assumes each channel can carry at most one single alarm tone.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Superposition</strong></td><td>Packing more sparse features than dimensions by assigning them nearly perpendicular directions.</td></tr><tr><td><strong>Polysemantic neuron</strong></td><td>A single basis coordinate that responds to multiple unrelated concepts because true features sit at tilted angles.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/harvard-cs2881-home.html</code> (SHA-256: <code>70ad6df9a917fcda...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers sparse superposition geometry; exact feature counts in frontier models remain empirically estimated.</p>
+        <ul><li><code>raw-material/sources/harvard-cs2881-home.html: Mechanistic interpretability and representation structure</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>AI Safety &amp; Mechanistic Interpretability (Harvard CS 2881 + Stanford CS221M)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

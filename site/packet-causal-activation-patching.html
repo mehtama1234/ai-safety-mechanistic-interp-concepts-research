@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Swapping Internal States Proves Causation Where Correlation Probes Fail — AI Safety &amp; Interpretability</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">AI Safety &amp; Interpretability</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:safety-causal-activation-patching · information</div>
+      <h1>Why Swapping Internal States Proves Causation Where Correlation Probes Fail</h1>
+      <p class="sd-lead">How can you tell whether a model actually uses a pattern you spotted inside it, rather than just carrying it along as a bystander?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> swap, flip, bystander, driver, backup</p>
+        <p>Spotting a pattern inside a model only proves the signal is present, not that it drives the output. To separate a real driver from a passive bystander, swap that internal part between two contrasting runs and watch whether the answer flips. If the answer flips reliably, that part plays a real causal role.</p>
+        <p><strong>What flips the answer:</strong> If a second backup wire computes the exact same answer in parallel, swapping only one wire hides its role until both are tested together.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Activation patching copies a specific hidden state from a clean run into a corrupted run (and vice versa) and measures how much the final output flips back.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Direct counterfactual intervention distinguishes components that merely carry correlated information from components that actually drive the downstream decision.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (information)</div><p>A linear probe can achieve 99% accuracy reading a feature that the network completely ignores when generating its answer.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Testing which breaker controls the kitchen light by actually flipping switches one by one instead of just noticing which breakers feel warm.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If two parallel backup circuits compute the same answer, patching only one circuit shows a tiny output change even though both circuits are real causal paths.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Swapping a suspected faulty spark plug from a working engine into a stalling engine to prove it actually causes the stall.</p>
+        <p><strong>What the analogy does not preserve:</strong> Engines have cleanly modular replaceable parts, whereas neural activations can move off-distribution when patched from an unrelated prompt, creating artificial breakdowns.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> An auditor trains a classifier on layer-8 activations and predicts a loan model&#x27;s zip code with 95% accuracy, then concludes the model discriminates by zip code. What causal test is missing?</p>
+        <p><strong>Same mechanism:</strong> Observational probing detects correlation; counterfactual patching tests whether altering the zip-code direction actually changes the loan decision.</p>
+        <p><strong>Strong answer:</strong> Distinguishes observational probing from causal intervention and proposes patching/ablating the zip-code subspace while checking for backup paths.</p>
+        <p><strong>Partial answer:</strong> Says correlation is not causation without proposing an internal counterfactual swap test.</p>
+        <p><strong>Misconception:</strong> Treats high probe accuracy as proof that the model uses that feature in its decision.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Activation patching (causal mediation)</strong></td><td>Swapping hidden activations between clean and corrupted runs to measure direct causal effect on outputs.</td></tr><tr><td><strong>Backup circuit (hydra effect)</strong></td><td>Redundant downstream components that compensate when a primary circuit is ablated.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/harvard-cs2881-home.html</code> (SHA-256: <code>70ad6df9a917fcda...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers counterfactual patching mechanics; off-distribution patches can break downstream layers artificially.</p>
+        <ul><li><code>raw-material/sources/harvard-cs2881-home.html: Causal interpretability and probing vs intervention</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>AI Safety &amp; Mechanistic Interpretability (Harvard CS 2881 + Stanford CS221M)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

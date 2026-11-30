@@ -1,0 +1,85 @@
+{
+  "experiments": [
+    {
+      "id": "superposition_packing",
+      "title": "Experiment 1: Packing 40 Features Into 16 Dimensions (Sparse vs Dense Interference)",
+      "limit": "information",
+      "finding": "Packing 40 features into 16 dimensions achieves tiny MSE=0.0031 when 1 feature fires, rising to 0.1237 at 4 active and collapsing to 0.7662 at 12 active.",
+      "chart_title": "Mean Squared Reconstruction Error (40 features in 16D, lower is better)",
+      "bars": [
+        {
+          "label": "Sparse (1/40 active)",
+          "value": 0.0031,
+          "display": "MSE = 0.0031",
+          "highlight": true
+        },
+        {
+          "label": "Moderate (4/40 active)",
+          "value": 0.1237,
+          "display": "MSE = 0.1237",
+          "highlight": false
+        },
+        {
+          "label": "Dense (12/40 active)",
+          "value": 0.7662,
+          "display": "MSE = 0.7662",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "probe_vs_causal_patch",
+      "title": "Experiment 2: Bystander Feature Scores 96% on Probe Yet 0% on Causal Patch",
+      "limit": "information",
+      "finding": "A linear probe reads the bystander feature with R^2=0.96, yet causal activation patching proves its direct output effect is 0.00 vs 1.00 for the true driver.",
+      "chart_title": "Probe Correlation R^2 vs True Causal Patch Effect",
+      "bars": [
+        {
+          "label": "Bystander probe R^2 (misleading)",
+          "value": 0.963,
+          "display": "R^2 = 0.96",
+          "highlight": false
+        },
+        {
+          "label": "Bystander causal patch effect",
+          "value": 0.01,
+          "display": "effect = 0.00",
+          "highlight": true
+        },
+        {
+          "label": "True driver causal patch effect",
+          "value": 1.0,
+          "display": "effect = 1.00",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "defense_in_depth",
+      "title": "Experiment 3: Independent Layers + Hard Capability Lock Slash Attack Success",
+      "limit": "boundary_constraint",
+      "finding": "A single text guard with 20% bypass rate drops to 4% with an independent second monitor and 0% when unauthorized tools are blocked deterministically.",
+      "chart_title": "Adversarial Unauthorized-Action Rate (%) (lower is better)",
+      "bars": [
+        {
+          "label": "Single prompt refusal guard",
+          "value": 20.0,
+          "display": "20% bypass",
+          "highlight": false
+        },
+        {
+          "label": "Two independent monitors",
+          "value": 4.000000000000001,
+          "display": "4% bypass",
+          "highlight": false
+        },
+        {
+          "label": "Deterministic permission lock",
+          "value": 0.2,
+          "display": "0% unauthorized",
+          "highlight": true
+        }
+      ]
+    }
+  ]
+}
