@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start — AI Safety &amp; Interpretability</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="earlier-index.html">AI Safety &amp; Interpretability</a></div>
+    <div>
+      <a href="earlier-index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="earlier-sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">Harvard / Stanford · 2025–2026 Editions</div>
+      <h1>How can we inspect what a neural network actually computes and catch unsafe behavior before deployment?</h1>
+      <p class="sd-lead">Neurons pack overlapping features in superposition; causal interventions, sparse feature dictionaries, red-team defense-in-depth, and scalable oversight separate real circuits from plausible stories.</p>
+      <div class="sd-stats">
+        <div class="sd-stat"><strong>6</strong><span>Validated Why-Ladder Packets</span></div>
+        <div class="sd-stat"><strong>3</strong><span>Fundamental Limits Covered</span></div>
+        <div class="sd-stat"><strong>3</strong><span>Zero-GPU Verification Labs</span></div>
+        <div class="sd-stat"><strong>1</strong><span>Pinned Primary Source Files</span></div>
+      </div>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>First-Principles Pipeline</h2>
+      <svg class="sd-svg" viewBox="0 0 1160 220" role="img" aria-label="First-Principles Pipeline">
+  <rect x="0" y="0" width="1160" height="220" fill="none"/>
+  <g font-family="system-ui, sans-serif" font-size="14">
+    <rect x="28" y="45" width="240" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+    <text x="48" y="80" font-weight="700" fill="currentColor">1. Pinned Sources</text>
+    <text x="48" y="106" fill="currentColor" opacity="0.8">Official lectures &amp; chapters</text>
+    <text x="48" y="130" fill="currentColor" opacity="0.8">SHA-256 verified on disk</text>
+    <line x1="268" y1="105" x2="318" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
+    <rect x="318" y="45" width="250" height="120" rx="12" fill="none" stroke="#b54524" stroke-width="2.5"/>
+    <text x="338" y="80" font-weight="700" fill="#b54524">2. 5-Rung Why-Ladder</text>
+    <text x="338" y="106" fill="currentColor" opacity="0.85">6 validated MML packets</text>
+    <text x="338" y="130" fill="currentColor" opacity="0.85">Everyday words to 6 limits</text>
+    <line x1="568" y1="105" x2="618" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
+    <rect x="618" y="45" width="240" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+    <text x="638" y="80" font-weight="700" fill="currentColor">3. Zero-GPU Lab</text>
+    <text x="638" y="106" fill="currentColor" opacity="0.8">3 deterministic experiments</text>
+    <text x="638" y="130" fill="currentColor" opacity="0.8">Measured local reruns</text>
+    <line x1="858" y1="105" x2="908" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
+    <rect x="908" y="45" width="224" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+    <text x="928" y="80" font-weight="700" fill="currentColor">4. Meaning Review</text>
+    <text x="928" y="106" fill="currentColor" opacity="0.8">Human gate + transfer</text>
+    <text x="928" y="130" fill="currentColor" opacity="0.8">Atlas-ready graph</text>
+  </g>
+</svg>
+    </section>
+    <section class="sd-section">
+      <h2>Core Concept Packets (Everyday Words First)</h2>
+      <div class="sd-grid"><a class="sd-card" href="packet-adversarial-jailbreaks-and-defense-in-depth.html">
+  <span class="sd-pill">boundary_constraint</span>
+  <h3>Why Single Input Filters Fail Against Adaptive Attackers and Need Layered Guards</h3>
+  <p>Why can&#x27;t you make an AI agent completely safe just by telling it &#x27;never follow bad instructions&#x27;?</p>
+</a><a class="sd-card" href="packet-causal-activation-patching.html">
+  <span class="sd-pill">information</span>
+  <h3>Why Swapping Internal States Proves Causation Where Correlation Probes Fail</h3>
+  <p>How can you tell whether a model actually uses a pattern you spotted inside it, rather than just carrying it along as a bystander?</p>
+</a><a class="sd-card" href="packet-evaluation-sandbagging-and-contamination.html">
+  <span class="sd-pill">sample_support</span>
+  <h3>Why Static Public Benchmarks Overestimate Safety and Miss Hidden Capabilities</h3>
+  <p>Why can a model pass every public safety quiz yet still fail badly the week it is released?</p>
+</a><a class="sd-card" href="packet-scalable-oversight-verification-asymmetry.html">
+  <span class="sd-pill">information</span>
+  <h3>Why Checking a Structured Debate Can Stay Easy Even When Solving Is Hard</h3>
+  <p>How can a human judge reliably grade an assistant that knows more about a complex topic than the judge does?</p>
+</a><a class="sd-card" href="packet-sparse-autoencoders-feature-unmixing.html">
+  <span class="sd-pill">information</span>
+  <h3>Why Sparse Overcomplete Dictionaries Unmix Tangled Activations Into Clean Features</h3>
+  <p>How can you untangle a mixed chord of signals back into individual clean ideas?</p>
+</a><a class="sd-card" href="packet-superposition-and-polysemanticity.html">
+  <span class="sd-pill">information</span>
+  <h3>Why Models Pack More Features Than Neurons Using Almost-Orthogonal Directions</h3>
+  <p>Why does a single neuron often light up for both cat ears and French verbs instead of one clean idea?</p>
+</a></div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>AI Safety &amp; Mechanistic Interpretability (Harvard CS 2881 + Stanford CS221M)</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>
