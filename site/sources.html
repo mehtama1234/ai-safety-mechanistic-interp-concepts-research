@@ -1,54 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evidence Ledger — AI Safety &amp; Interpretability</title>
-  <link rel="stylesheet" href="kit/tokens.css">
-  <link rel="stylesheet" href="reader.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · AI Safety and Interpretability</title>
+<link rel="stylesheet" href="sd-kit/site.css">
+<noscript><style>.sd-cu__btn { display: none; }</style></noscript>
 </head>
-<body>
-  <nav class="sd-nav">
-    <div class="sd-brand"><a href="index.html">AI Safety &amp; Interpretability</a></div>
-    <div>
-      <a href="index.html">Start</a>
-      <a href="experiments.html">Zero-GPU Lab</a>
-      <a href="sources.html">Evidence Ledger</a>
-      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
-    </div>
-  </nav>
-  
-  <header class="sd-hero">
-    <div class="sd-wrap">
-      <div class="sd-kicker">Provenance &amp; Audit Ledger</div>
-      <h1>Pinned Sources &amp; Review Gate</h1>
-      <p class="sd-lead">Official course URL: <a style="color:#f7c7a9" href="https://boazbk.github.io/mltheoryseminar/">https://boazbk.github.io/mltheoryseminar/</a></p>
-    </div>
-  </header>
-  <main class="sd-wrap"><section class="sd-section">
-    <table class="sd-table">
-      <thead><tr><th>Packet ID</th><th>Pinned Local Source</th><th>SHA-256</th><th>Review Status</th></tr></thead>
-      <tbody><tr><td>course_concept:safety-adversarial-defense-in-depth</td><td><code>raw-material/sources/harvard-cs2881-home.html</code></td><td><code>70ad6df9a917fcda...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:safety-causal-activation-patching</td><td><code>raw-material/sources/harvard-cs2881-home.html</code></td><td><code>70ad6df9a917fcda...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:safety-eval-validity-limits</td><td><code>raw-material/sources/harvard-cs2881-home.html</code></td><td><code>70ad6df9a917fcda...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:safety-scalable-oversight</td><td><code>raw-material/sources/harvard-cs2881-home.html</code></td><td><code>70ad6df9a917fcda...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:safety-sparse-autoencoders</td><td><code>raw-material/sources/harvard-cs2881-home.html</code></td><td><code>70ad6df9a917fcda...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:safety-superposition-polysemanticity</td><td><code>raw-material/sources/harvard-cs2881-home.html</code></td><td><code>70ad6df9a917fcda...</code></td><td>draft_awaiting_meaning_review</td></tr></tbody>
-    </table>
-  </section></main>
-
-  <footer class="sd-footer">
-    <div class="sd-wrap">
-      <strong>AI Safety &amp; Mechanistic Interpretability (Harvard CS 2881 + Stanford CS221M)</strong> · Source-pinned first-principles research lab.
-      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
-    </div>
-  </footer>
-  <script>
-    (function () {
-      var btn = document.getElementById("themeToggle");
-      var saved = localStorage.getItem("sd-theme");
-      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
-      btn.addEventListener("click", function () {
-        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", cur);
-        localStorage.setItem("sd-theme", cur);
-      });
-    })();
-  </script>
+<body class="sx-page">
+<main class="sx-wrap"><p class="sx-kicker">AI Safety and Interpretability</p><h1 class="sx-h1">Sources</h1><p class="sx-lede">Source: the Harvard CS 2881 AI Safety course home page, two short concept notes written from it, and a short re-run of the packing idea.</p><section aria-label="Notes"><ul class="sx-notes"><li>The units are our grouping of neighbouring ideas; the course does not name them.</li><li>The material is the Harvard course home page, which lists lecture titles and dates and holds no lecture text, plus six short concept notes. Nothing from Stanford CS221M is held, so this set draws no Stanford idea.</li><li>Every concept note is still a draft awaiting its meaning review, so each idea here is a first reading, not a settled one.</li><li>Where a page has numbers, they come from short re-runs of our own or from a note's own puzzle. None is measured on a real model, benchmark or attack, and some are set by how the toy is built.</li><li>Lecture numbers count the lecture's place in the page's dated list; the page itself prints dates.</li><li>Everyday pictures are analogies: each keeps the mechanism and drops detail.</li></ul></section><section aria-label="Reference"><div class="sx-table-wrap"><table class="sx-table"><caption>Reference</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Year of the course</td><td>2026</td><td></td><td>raw-material/sources/harvard-cs2881-home.html</td><td>Fall 2026</td></tr>
+</tbody></table></div></section><section aria-label="Reading the inside: tangled features, pulled apart"><h2 class="sx-h2">Unit 1 · Reading the inside: tangled features, pulled apart</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Reading the inside: tangled features, pulled apart</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>A model packs more ideas than it has wires: Features packed</td><td>40 features</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>Packing 40 features into 16 dimensions</td></tr>
+<tr><td>A model packs more ideas than it has wires: Dimensions to pack them in</td><td>16 dimensions</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>Packing 40 features into 16 dimensions</td></tr>
+<tr><td>A model packs more ideas than it has wires: Features firing, sparse case</td><td>1 feature</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>when 1 feature fires</td></tr>
+<tr><td>A model packs more ideas than it has wires: Features firing, moderate case</td><td>4 features</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>rising to 0.1237 at 4 active</td></tr>
+<tr><td>A model packs more ideas than it has wires: Features firing, dense case</td><td>12 features</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>collapsing to 0.7662 at 12 active</td></tr>
+<tr><td>A model packs more ideas than it has wires: Reconstruction error, 1 firing</td><td>0.0031 error (MSE)</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>MSE=0.0031 when 1 feature fires</td></tr>
+<tr><td>A model packs more ideas than it has wires: Reconstruction error, 4 firing</td><td>0.1237 error (MSE)</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>rising to 0.1237 at 4 active</td></tr>
+<tr><td>A model packs more ideas than it has wires: Reconstruction error, 12 firing</td><td>0.7662 error (MSE)</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>collapsing to 0.7662 at 12 active</td></tr>
+<tr><td>A model packs more ideas than it has wires: Alarm tones to store</td><td>200 tones</td><td>From a concept note</td><td>analysis/why-ladder/superposition-and-polysemanticity.json</td><td>An audio engineer tries to store 200 sparse alarm tones inside 40 sensor channels.</td></tr>
+<tr><td>A model packs more ideas than it has wires: Sensor channels</td><td>40 channels</td><td>From a concept note</td><td>analysis/why-ladder/superposition-and-polysemanticity.json</td><td>An audio engineer tries to store 200 sparse alarm tones inside 40 sensor channels.</td></tr>
+<tr><td>A model packs more ideas than it has wires: Alarms sounding at once</td><td>2 alarms</td><td>From a concept note</td><td>analysis/why-ladder/superposition-and-polysemanticity.json</td><td>only 2 alarms ever sound at once</td></tr>
+<tr><td>A model packs more ideas than it has wires: Alarms in the break test</td><td>50 alarms</td><td>From a concept note</td><td>analysis/why-ladder/superposition-and-polysemanticity.json</td><td>what breaks if 50 alarms fire together</td></tr>
+<tr><td>A wide, sparse dictionary pulls the ideas apart: Vibration sensors</td><td>10 sensors</td><td>From a concept note</td><td>analysis/why-ladder/sparse-autoencoders-feature-unmixing.json</td><td>A factory records 10 vibration sensors from 60 different motor bearings, where only 2 bearings ever rattle at once.</td></tr>
+<tr><td>A wide, sparse dictionary pulls the ideas apart: Motor bearings</td><td>60 bearings</td><td>From a concept note</td><td>analysis/why-ladder/sparse-autoencoders-feature-unmixing.json</td><td>A factory records 10 vibration sensors from 60 different motor bearings, where only 2 bearings ever rattle at once.</td></tr>
+<tr><td>A wide, sparse dictionary pulls the ideas apart: Bearings rattling at once</td><td>2 bearings</td><td>From a concept note</td><td>analysis/why-ladder/sparse-autoencoders-feature-unmixing.json</td><td>A factory records 10 vibration sensors from 60 different motor bearings, where only 2 bearings ever rattle at once.</td></tr>
+</tbody></table></div></section>
+<section aria-label="Knowing what matters: swap it, or have it checked"><h2 class="sx-h2">Unit 2 · Knowing what matters: swap it, or have it checked</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Knowing what matters: swap it, or have it checked</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Swap a part between two runs to see if it drives the answer: Probe accuracy on an ignored feature</td><td>99 %</td><td>From a concept note</td><td>analysis/why-ladder/causal-activation-patching.json</td><td>A linear probe can achieve 99% accuracy reading a feature that the network completely ignores when generating its answer.</td></tr>
+<tr><td>Swap a part between two runs to see if it drives the answer: Layer the loan probe reads</td><td>8 layer</td><td>From a concept note</td><td>analysis/why-ladder/causal-activation-patching.json</td><td>trains a classifier on layer-8 activations</td></tr>
+<tr><td>Swap a part between two runs to see if it drives the answer: Probe accuracy in the loan puzzle</td><td>95 %</td><td>From a concept note</td><td>analysis/why-ladder/causal-activation-patching.json</td><td>predicts a loan model's zip code with 95% accuracy</td></tr>
+<tr><td>Swap a part between two runs to see if it drives the answer: Bystander probe score</td><td>0.96 score</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>R^2=0.96</td></tr>
+<tr><td>Swap a part between two runs to see if it drives the answer: Bystander patch effect</td><td>0 score</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>its direct output effect is 0.00 vs 1.00 for the true driver</td></tr>
+<tr><td>Swap a part between two runs to see if it drives the answer: Driver patch effect</td><td>1 score</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>its direct output effect is 0.00 vs 1.00 for the true driver</td></tr>
+<tr><td>A weak judge checks one flaw, not the whole answer: Lines in the patch to approve</td><td>5,000 lines</td><td>From a concept note</td><td>analysis/why-ladder/scalable-oversight-verification-asymmetry.json</td><td>approve a 5,000-line security patch written by an AI agent</td></tr>
+</tbody></table></div></section>
+<section aria-label="Guarding and testing: layers and fresh exams"><h2 class="sx-h2">Unit 3 · Guarding and testing: layers and fresh exams</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Guarding and testing: layers and fresh exams</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Independent guards and a hard lock beat one text guard: Attacks that get past one text guard</td><td>20 %</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>A single text guard with 20% bypass rate</td></tr>
+<tr><td>Independent guards and a hard lock beat one text guard: Attacks that get past two independent guards</td><td>4 %</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>drops to 4% with an independent second monitor</td></tr>
+<tr><td>Independent guards and a hard lock beat one text guard: Unauthorized actions with a hard lock</td><td>0 %</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>and 0% when unauthorized tools are blocked deterministically</td></tr>
+<tr><td>A public quiz overstates safety: Score on the public benchmark</td><td>15 %</td><td>From a concept note</td><td>analysis/why-ladder/evaluation-sandbagging-and-contamination.json</td><td>where it scores 15%</td></tr>
+<tr><td>A public quiz overstates safety: Score after adding a tool and examples</td><td>80 %</td><td>From a concept note</td><td>analysis/why-ladder/evaluation-sandbagging-and-contamination.json</td><td>users add a bash tool and 100 examples and hit 80%</td></tr>
+<tr><td>A public quiz overstates safety: Examples added</td><td>100 examples</td><td>From a concept note</td><td>analysis/why-ladder/evaluation-sandbagging-and-contamination.json</td><td>users add a bash tool and 100 examples and hit 80%</td></tr>
+<tr><td>A public quiz overstates safety: Rise in score</td><td>65 points</td><td>Our reading</td><td>analysis/why-ladder/evaluation-sandbagging-and-contamination.json</td><td>where it scores 15%, concludes it poses low risk, and releases weights. A week later, users add a bash tool and 100 examples and hit 80%</td></tr>
+</tbody></table></div></section></main>
+<nav class="sx-nav" aria-label="Pages"><a href="index.html">AI Safety and Interpretability</a></nav>
 </body>
 </html>

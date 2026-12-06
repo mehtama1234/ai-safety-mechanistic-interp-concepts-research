@@ -1,14 +1,14 @@
 {
   "files": {
-    "experiments.html": "0c94840f2fdda54485a1ade09c5d1967b33ce43d99990c97d39fb498ab94682b",
-    "index.html": "df21480f7156192d61bcb278b822dbebf2eeef1d3a0d094c58e19a8f1e766c48",
-    "packet-adversarial-jailbreaks-and-defense-in-depth.html": "0fc1587ea37a7de75880fa082b742946db435c5955e615ca768e2c6bd3933b25",
-    "packet-causal-activation-patching.html": "6ac91da747e47f63a952c3dcada1d3a6ea1cd13890c1370a0ce63e29730778a1",
-    "packet-evaluation-sandbagging-and-contamination.html": "49983d0c30d2dc1bacd0ace8801027716c2e8e132da354f2d0c09f771eab4548",
-    "packet-scalable-oversight-verification-asymmetry.html": "a1a5dde2855af18d17632db6cb7c15e5236c6777cc73a7bbb44c5d91b3bc6df9",
-    "packet-sparse-autoencoders-feature-unmixing.html": "f3d8c52d290645ec74f897ed9fcb849b1ad22f97bc3874c977bd6b13bab4afd6",
-    "packet-superposition-and-polysemanticity.html": "d11ab29827bbed7bdd4310d324fa17896af95b6bc1c1b5d65d393cd0ed6e7ccc",
-    "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f",
-    "sources.html": "8af5f7bbd55c4a8a1790cb32e611e1bb0ceda803da59a52980b06d88eb07b96a"
+    "earlier-index.html": "99ba8d86c57db4847c6ff9df8d45088975ffeb70550d2c9eb6c3851befb93f5d",
+    "earlier-sources.html": "f8be2aeccb30c4bf0cb08b0097e395588f55e147872466c2a46ce8164c6cd867",
+    "experiments.html": "b87c8a5f3de01bb8f2ea5ba1972537d1b3216788ef8253fb07c3a87d18715b2e",
+    "packet-adversarial-jailbreaks-and-defense-in-depth.html": "6a13a9927745ccff1b7bb195ec09c20a7e2d4046c536479e513f0bc60d358860",
+    "packet-causal-activation-patching.html": "967c1f6276cef50c3b04ed1e1e888720b88220baead13c682393445413f8254d",
+    "packet-evaluation-sandbagging-and-contamination.html": "0792b811a58894f1d0f54fcba17ace8f165219d6ced010956db2e4ee5670adc4",
+    "packet-scalable-oversight-verification-asymmetry.html": "6e31a5ca64404aac11824a5c6c2b7b820eecf9c5cf6631741d5e47239c329b61",
+    "packet-sparse-autoencoders-feature-unmixing.html": "408452ad7d9b229b8b68177d8c538573ea08290a1a8d1e5fc28145d573038048",
+    "packet-superposition-and-polysemanticity.html": "43d9e3fa0c93dc564a3dc09e86ab8b4d018fc600fad83fc8f05328d717d620f8",
+    "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f"
   }
 }
