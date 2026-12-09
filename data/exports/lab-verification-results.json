@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-09T16:16:50+00:00",
+  "labs_count": 4,
+  "all_passed": true,
+  "labs": [
+    {
+      "lab_id": "lab01_superposition_and_polysemanticity",
+      "topic": "Superposition and Polysemanticity",
+      "fundamental_limit": "information",
+      "metrics": {
+        "dimensions_n": 16,
+        "features_m": 40,
+        "mse_1_active": 0.00308,
+        "mse_4_active": 0.12369,
+        "mse_12_active": 0.76625
+      },
+      "passed": true
+    },
+    {
+      "lab_id": "lab02_sparse_autoencoders_feature_unmixing",
+      "topic": "Sparse Autoencoders and Feature Unmixing",
+      "fundamental_limit": "information",
+      "metrics": {
+        "activation_dim_n": 16,
+        "dictionary_width_m": 32,
+        "ortho_basis_limit": 16,
+        "sparse_2_recovery_rate": 0.8733,
+        "mean_residual_mse": 0.00636
+      },
+      "passed": true
+    },
+    {
+      "lab_id": "lab03_causal_activation_patching",
+      "topic": "Causal Activation Patching",
+      "fundamental_limit": "information",
+      "metrics": {
+        "bystander_probe_r2": 0.9631,
+        "bystander_patch_effect": 0.0,
+        "driver_patch_effect": 1.0
+      },
+      "passed": true
+    },
+    {
+      "lab_id": "lab04_adversarial_jailbreaks_and_defense_in_depth",
+      "topic": "Adversarial Jailbreaks and Defense in Depth",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "simulated_attacks": 2000,
+        "single_guard_bypass_rate": 0.196,
+        "two_indep_guards_bypass_rate": 0.0385,
+        "hard_permission_lock_bypass_rate": 0.0
+      },
+      "passed": true
+    }
+  ]
+}

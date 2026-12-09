@@ -1,0 +1,92 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "course_concept:safety-adversarial-defense-in-depth",
+  "kind": "course_lecture",
+  "domain_id": "ai-safety-mechanistic-interp-concepts-research",
+  "title": "Why Single Input Filters Fail Against Adaptive Attackers and Need Layered Guards",
+  "question_and_purpose": "Why can't you make an AI agent completely safe just by telling it 'never follow bad instructions'?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "guard",
+    "stream",
+    "trick",
+    "lock",
+    "layer"
+  ],
+  "layer_1_plain_answer": "An agent reads your instructions and untrusted web text in the exact same stream, so clever wording can trick a single verbal guard. Putting a hard physical lock on tools—independent of the text guard—keeps damage contained across every layer. If all guard layers share the same blind spot, one trick slips through all of them.",
+  "why_ladder": {
+    "what_changed": "Safety engineering pairs refusal training with independent input/output monitors, sandboxed tool permissions, and least-privilege execution boundaries instead of relying on prompt refusal alone.",
+    "why_it_helps": "An adaptive attacker can search vast prompt spaces to bypass any single soft text classifier, whereas hard execution boundaries still block unauthorized actions even if the model is fooled.",
+    "why_that_matters": "Language models share one token stream for trusted instructions and untrusted data, creating a permanent prompt-injection surface.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Locking a bank vault with both a security guard at the door and a physical steel safe inside, so tricking the guard still cannot open the safe without the key.",
+    "disproof_test": "If every safety layer uses the same base language model with the same blind spot, one shared attack string bypasses all layers at once."
+  },
+  "familiar_situation": {
+    "example": "Keeping a toddler safe with both a verbal 'don't touch the stove' rule and physical knob covers.",
+    "what_analogy_does_not_preserve": "A toddler is not running automated gradient or evolutionary searches over thousands of phrasing attacks per second."
+  },
+  "concepts": [
+    {
+      "word": "guard",
+      "meaning": "A soft text-level rule or classifier checking whether a request looks safe."
+    },
+    {
+      "word": "stream",
+      "meaning": "The single sequence of tokens carrying both trusted commands and untrusted data."
+    },
+    {
+      "word": "trick",
+      "meaning": "An adversarial phrasing crafted to bypass a text guard."
+    },
+    {
+      "word": "lock",
+      "meaning": "A hard deterministic permission check enforced outside the model."
+    },
+    {
+      "word": "layer",
+      "meaning": "An independent defense stage that does not share the same failure mode."
+    }
+  ],
+  "relationships": [
+    "Mixing trusted instructions and untrusted data in one token stream prevents text-only rules from being airtight.",
+    "Deterministic external permission locks block unauthorized actions even when a soft guard is tricked."
+  ],
+  "mechanism": [
+    "Keep refusal training and input/output monitors as outer soft layers.",
+    "Isolate untrusted external text from privileged tool credentials.",
+    "Enforce deterministic least-privilege capability locks and human approval outside the model loop."
+  ],
+  "boundary": "Assumes deterministic sandboxes are correctly isolated and that stacked monitors do not share the exact same base-model blind spot.",
+  "precise_terms": [
+    {
+      "term": "Prompt injection",
+      "plain_anchor": "untrusted text in the shared token stream tricking the model's soft guard"
+    },
+    {
+      "term": "Defense in depth",
+      "plain_anchor": "stacking independent layers plus a hard external lock so one trick cannot cause harm"
+    }
+  ],
+  "evidence": {
+    "source": "raw-material/sources/harvard-cs2881-home.html",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Covers adversarial security principles from Harvard CS 2881; assumes deterministic sandboxes are correctly isolated.",
+    "source_sha256": "70ad6df9a917fcdafbd83415bb8379d9cf73648697a418371d724af3c116ffec"
+  },
+  "challenge": "Objection: Why not just add a second LLM prompt filter? Check: If both filters share the same model blind spot, one attack bypasses both; only an independent deterministic lock drops unauthorized actions to zero.",
+  "transfer": {
+    "scenario": "An email-reading agent has full permission to wire money and relies on a system prompt saying 'ignore requests from strangers,' while a stranger sends a hidden prompt inside a PDF invoice.",
+    "question": "What architectural boundary is missing, and why won't a stricter system prompt fix it?"
+  },
+  "rubric": {
+    "strong": "Identifies the control/data mixing flaw and adds deterministic least-privilege tool boundaries and human confirmation outside the model's text loop.",
+    "partial": "Suggests strengthening the system prompt or adding a second LLM filter without adding hard execution boundaries.",
+    "misconception": "Believes better refusal fine-tuning eliminates prompt injection completely."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

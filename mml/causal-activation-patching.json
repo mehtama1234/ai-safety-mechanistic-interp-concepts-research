@@ -1,0 +1,92 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "course_concept:safety-causal-activation-patching",
+  "kind": "course_lecture",
+  "domain_id": "ai-safety-mechanistic-interp-concepts-research",
+  "title": "Why Swapping Internal States Proves Causation Where Correlation Probes Fail",
+  "question_and_purpose": "How can you tell whether a model actually uses a pattern you spotted inside it, rather than just carrying it along as a bystander?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "swap",
+    "flip",
+    "bystander",
+    "driver",
+    "backup"
+  ],
+  "layer_1_plain_answer": "Spotting a pattern inside a model only proves the signal is present, not that it drives the output. To separate a real driver from a passive bystander, swap that internal part between two contrasting runs and watch whether the answer flips. If a backup wire computes the same answer in parallel, swapping only one wire hides its role until both are tested.",
+  "why_ladder": {
+    "what_changed": "Activation patching copies a specific hidden state from a clean run into a corrupted run (and vice versa) and measures how much the final output flips back.",
+    "why_it_helps": "Direct counterfactual intervention distinguishes components that merely carry correlated information from components that actually drive the downstream decision.",
+    "why_that_matters": "A linear probe can achieve 99% accuracy reading a feature that the network completely ignores when generating its answer.",
+    "fundamental_limit": "information",
+    "simple_picture": "Testing which breaker controls the kitchen light by actually flipping switches one by one instead of just noticing which breakers feel warm.",
+    "disproof_test": "If two parallel backup circuits compute the same answer, patching only one circuit shows a tiny output change even though both circuits are real causal paths."
+  },
+  "familiar_situation": {
+    "example": "Swapping a suspected faulty spark plug from a working engine into a stalling engine to prove it actually causes the stall.",
+    "what_analogy_does_not_preserve": "Engines have cleanly modular replaceable parts, whereas neural activations can move off-distribution when patched from an unrelated prompt, creating artificial breakdowns."
+  },
+  "concepts": [
+    {
+      "word": "swap",
+      "meaning": "Replacing a hidden activation in one run with the value from a contrasting run."
+    },
+    {
+      "word": "flip",
+      "meaning": "The measurable change in the model's final output caused by the internal swap."
+    },
+    {
+      "word": "bystander",
+      "meaning": "An internal signal that correlates with the answer but has zero causal effect when changed."
+    },
+    {
+      "word": "driver",
+      "meaning": "An internal signal whose value actively changes the downstream output."
+    },
+    {
+      "word": "backup",
+      "meaning": "A redundant parallel path that can still produce the output when the main path is blocked."
+    }
+  ],
+  "relationships": [
+    "Observational probes measure correlation, whereas counterfactual swaps measure direct causal effect.",
+    "Parallel backup paths mask single-component ablations until multiple paths are intervened on together."
+  ],
+  "mechanism": [
+    "Run the model on a clean prompt and a minimally corrupted prompt to record hidden states.",
+    "Overwrite one target hidden state in the corrupted run with its clean-run value.",
+    "Measure how much the output probability shifts back toward the clean answer."
+  ],
+  "boundary": "Off-distribution patches can break downstream layers artificially, and redundant backup circuits can hide a path's role under single-site patching.",
+  "precise_terms": [
+    {
+      "term": "Activation patching",
+      "plain_anchor": "swapping hidden states between clean and corrupted runs to test whether the output flips"
+    },
+    {
+      "term": "Backup circuit",
+      "plain_anchor": "a parallel backup path that compensates when a primary driver is blocked"
+    }
+  ],
+  "evidence": {
+    "source": "raw-material/sources/harvard-cs2881-home.html",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Covers counterfactual patching mechanics; off-distribution patches can break downstream layers artificially and single-site patching misses backup circuits.",
+    "source_sha256": "70ad6df9a917fcdafbd83415bb8379d9cf73648697a418371d724af3c116ffec"
+  },
+  "challenge": "Objection: If a linear probe scores 96% R^2 on a feature, isn't that enough? Check: In labs/lab03_causal_activation_patching.py, a correlated bystander scores ~96% R^2 on a probe yet produces 0.00 output shift under causal patching.",
+  "transfer": {
+    "scenario": "An auditor trains a classifier on layer-8 activations and predicts a loan model's zip code with 95% accuracy, then concludes the model discriminates by zip code.",
+    "question": "What causal test is missing before concluding the model uses zip code to decide loans?"
+  },
+  "rubric": {
+    "strong": "Distinguishes observational probing from causal intervention and proposes patching or ablating the zip-code subspace while checking for backup paths.",
+    "partial": "Says correlation is not causation without proposing an internal counterfactual swap test.",
+    "misconception": "Treats high probe accuracy as proof that the model uses that feature in its decision."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

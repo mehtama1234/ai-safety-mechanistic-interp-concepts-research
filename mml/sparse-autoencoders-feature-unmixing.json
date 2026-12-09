@@ -1,0 +1,92 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "course_concept:safety-sparse-autoencoders",
+  "kind": "course_lecture",
+  "domain_id": "ai-safety-mechanistic-interp-concepts-research",
+  "title": "Why Sparse Overcomplete Dictionaries Unmix Tangled Activations Into Clean Features",
+  "question_and_purpose": "How can you untangle a mixed chord of signals back into individual clean ideas?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "mix",
+    "wide",
+    "few",
+    "clean",
+    "leftover"
+  ],
+  "layer_1_plain_answer": "When many rare ideas are squeezed into a narrow mix, no single wire is clean. Expanding that mix back into a wide list of switches while forcing only a few switches to turn on at once pulls the hidden ideas apart. Checking the leftover error tells you how much real signal was captured. If too few switches are allowed or leftover error stays large, critical work slips past unseen.",
+  "why_ladder": {
+    "what_changed": "Sparse autoencoders project a dense N-dimensional activation vector up into a much wider sparse dictionary (M >> N) trained to reconstruct the activation using only a few active dictionary atoms.",
+    "why_it_helps": "Enforcing sparsity in an overcomplete basis reverses superposition, pulling apart tangled polysemantic directions into monosemantic human-readable features.",
+    "why_that_matters": "Unmixing latent directions lets auditors detect and steer specific concepts (like deception or refusal) that are invisible at the single-neuron level.",
+    "fundamental_limit": "information",
+    "simple_picture": "Separating a blended orchestra recording back into individual violin, trumpet, and drum tracks by assuming only a few instruments play notes at any split second.",
+    "disproof_test": "If the sparse dictionary has high reconstruction error, important model computation is leaking through the uncaptured residual and the extracted features miss the real mechanism."
+  },
+  "familiar_situation": {
+    "example": "Breaking a crowded soup flavor down into a pantry of 500 spices under the rule that any single dish only uses 5 or 6 of them.",
+    "what_analogy_does_not_preserve": "Spices are fixed physical ingredients, whereas sparse dictionary features can split or merge depending on dictionary width and sparsity penalty."
+  },
+  "concepts": [
+    {
+      "word": "mix",
+      "meaning": "A dense activation vector combining several active concepts at once."
+    },
+    {
+      "word": "wide",
+      "meaning": "A dictionary with many more candidate slots than the original activation dimension."
+    },
+    {
+      "word": "few",
+      "meaning": "A sparsity constraint forcing only a small subset of dictionary slots to fire per input."
+    },
+    {
+      "word": "clean",
+      "meaning": "A dictionary atom that aligns with one distinct concept rather than many unrelated ones."
+    },
+    {
+      "word": "leftover",
+      "meaning": "The reconstruction residual not explained by the active dictionary atoms."
+    }
+  ],
+  "relationships": [
+    "Expanding into a wide dictionary plus sparsity penalty recovers superposed directions when true causes are sparse.",
+    "Large leftover reconstruction error signals that important model computation is missing from the dictionary."
+  ],
+  "mechanism": [
+    "Project the N-dimensional activation into an M-dimensional overcomplete hidden layer (M >> N).",
+    "Apply a sparsity penalty or top-k gate so only a few dictionary atoms activate per input.",
+    "Decode the sparse code back to N dimensions and minimize reconstruction error against the original activation."
+  ],
+  "boundary": "SAEs are unsupervised dictionaries; feature labels still require causal intervention tests to confirm functional role, and high residual error means computation is missed.",
+  "precise_terms": [
+    {
+      "term": "Sparse Autoencoder (SAE)",
+      "plain_anchor": "a wide encoder-decoder that turns a dense mix into a few clean switches"
+    },
+    {
+      "term": "Reconstruction fidelity",
+      "plain_anchor": "how small the leftover error is when swapping the sparse switches back into the model"
+    }
+  ],
+  "evidence": {
+    "source": "raw-material/sources/harvard-cs2881-home.html",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "SAEs are unsupervised dictionaries; dictionary atoms can split or merge with width and do not prove causal role without patching.",
+    "source_sha256": "70ad6df9a917fcdafbd83415bb8379d9cf73648697a418371d724af3c116ffec"
+  },
+  "challenge": "Objection: Why not just use PCA to unmix activations? Check: PCA only finds N orthogonal axes, whereas an overcomplete sparse dictionary (M >> N) can recover M > N sparse causes.",
+  "transfer": {
+    "scenario": "A factory records 10 vibration sensors from 60 different motor bearings, where only 2 bearings ever rattle at once.",
+    "question": "How can an overcomplete sparse decomposition isolate which bearing is failing, and what check prevents missed faults?"
+  },
+  "rubric": {
+    "strong": "Proposes an overcomplete sparse dictionary (60+ atoms) reconstructing the 10-sensor stream with few active atoms, while monitoring reconstruction residual.",
+    "partial": "Suggests separating the 10 sensors into more components without requiring sparsity or checking reconstruction error.",
+    "misconception": "Thinks a standard orthogonal rotation (like PCA) can recover 60 features from 10 sensors."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

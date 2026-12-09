@@ -1,0 +1,92 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "course_concept:safety-superposition-polysemanticity",
+  "kind": "course_lecture",
+  "domain_id": "ai-safety-mechanistic-interp-concepts-research",
+  "title": "Why Models Pack More Features Than Neurons Using Almost-Orthogonal Directions",
+  "question_and_purpose": "Why does a single neuron often light up for both cat ears and French verbs instead of one clean idea?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "room",
+    "rare",
+    "share",
+    "clash",
+    "angle"
+  ],
+  "layer_1_plain_answer": "A model tracks far more ideas than it has room for separate wires. Because most ideas are rare and almost never happen together, the model lets them share wires along nearly right-angle directions. That packing causes tiny clash noise that a cutoff easily cleans up, so each wire looks mixed. If many ideas happen at once, sharing wires creates heavy clash and forces separate wires.",
+  "why_ladder": {
+    "what_changed": "Superposition analysis explains why individual neurons fire for unrelated concepts: models pack M >> N sparse features as nearly perpendicular directions in N-dimensional activation space.",
+    "why_it_helps": "When features are rarely active at the same time, packing extra nearly perpendicular directions represents far more concepts with tiny cross-talk that nonlinearities filter out.",
+    "why_that_matters": "Inspecting single neurons one by one fails to reveal clean concepts because true concepts live along shared directions across many neurons.",
+    "fundamental_limit": "information",
+    "simple_picture": "Assigning five rare radio clubs to share three overlapping frequencies because almost never do two clubs broadcast at the exact same minute.",
+    "disproof_test": "If all M features fire densely at the same time, cross-talk interference destroys reconstruction and forces the model back to at most N orthogonal features."
+  },
+  "familiar_situation": {
+    "example": "Booking ten rarely used student clubs into three seminar rooms because two clubs almost never meet on the same evening.",
+    "what_analogy_does_not_preserve": "Clubs never overlap smoothly in linear combinations, whereas neural features add linearly as vectors and rely on a nonlinear threshold to suppress small cross-talk."
+  },
+  "concepts": [
+    {
+      "word": "room",
+      "meaning": "The limited number of independent directions available in a layer's activation space."
+    },
+    {
+      "word": "rare",
+      "meaning": "Active on only a tiny fraction of inputs, so simultaneous collisions are uncommon."
+    },
+    {
+      "word": "share",
+      "meaning": "Multiple features using the same neurons with different weight patterns."
+    },
+    {
+      "word": "clash",
+      "meaning": "Small dot-product interference between non-perpendicular feature vectors."
+    },
+    {
+      "word": "angle",
+      "meaning": "Nearly 90-degree geometric separation between feature directions in high dimensions."
+    }
+  ],
+  "relationships": [
+    "High feature sparsity reduces simultaneous collisions, allowing almost-orthogonal packing beyond dimension N.",
+    "Increasing active feature density raises dot-product clash until nonlinear thresholds can no longer separate signals."
+  ],
+  "mechanism": [
+    "Assign each sparse concept a unit vector in N-dimensional space at nearly 90 degrees to other concepts.",
+    "Sum the active concept vectors into one shared activation vector.",
+    "Apply a nonlinear threshold (like ReLU) on readout to suppress small cross-talk from inactive directions."
+  ],
+  "boundary": "If features fire densely at the same time, cross-talk interference overwhelms the threshold and collapses capacity back to N orthogonal directions.",
+  "precise_terms": [
+    {
+      "term": "Superposition",
+      "plain_anchor": "packing more rare ideas than there is room for separate wires by using nearly right-angle directions"
+    },
+    {
+      "term": "Polysemantic neuron",
+      "plain_anchor": "a single wire that looks mixed because several shared ideas tilt across it"
+    }
+  ],
+  "evidence": {
+    "source": "raw-material/sources/harvard-cs2881-home.html",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Covers sparse superposition geometry; exact feature counts and sparsity levels in frontier models remain empirically estimated.",
+    "source_sha256": "70ad6df9a917fcdafbd83415bb8379d9cf73648697a418371d724af3c116ffec"
+  },
+  "challenge": "Objection: Can a 16-neuron layer really store 40 distinct features? Check: In labs/lab01_superposition_and_polysemanticity.py, packing 40 unit vectors in 16D keeps reconstruction MSE near zero at 1 active feature and collapses when 12 fire together.",
+  "transfer": {
+    "scenario": "An audio engineer tries to store 200 sparse alarm tones inside 40 sensor channels where only 2 alarms ever sound at once.",
+    "question": "Why can almost-perpendicular tone vectors work when 2 alarms sound, and what breaks if 50 alarms fire together?"
+  },
+  "rubric": {
+    "strong": "Explains sparse near-orthogonal packing in 40D space and predicts interference collapse when 50 alarms sound simultaneously.",
+    "partial": "Says 200 tones can share 40 channels when rare without explaining near-orthogonal directions or dense interference.",
+    "misconception": "Assumes each channel can carry at most one single alarm tone."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
