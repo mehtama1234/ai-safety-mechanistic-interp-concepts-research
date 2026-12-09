@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "course_concept:safety-eval-validity-limits",
+  "kind": "course_lecture",
+  "domain_id": "ai-safety-mechanistic-interp-concepts-research",
+  "title": "Why Static Public Benchmarks Overestimate Safety and Miss Hidden Capabilities",
+  "question_and_purpose": "Why can a model pass every public safety quiz yet still fail badly the week it is released?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "quiz",
+    "leak",
+    "hidden",
+    "stress",
+    "fresh"
+  ],
+  "layer_1_plain_answer": "Public safety quizzes quickly leak into training files, letting models memorize answers without real safe habits. Worse, a calm one-shot quiz misses hidden skills that appear only under real stress, extra tools, or light retraining. Trustworthy testing needs fresh private exams and active stress checks. If an exam stays strictly private and tests real tool use under pressure, its risk estimate stays meaningful.",
+  "why_ladder": {
+    "what_changed": "Capability and safety evaluations use held-out private test suites, elicitation fine-tuning, and multi-turn red teaming instead of one-shot public multiple-choice benchmarks.",
+    "why_it_helps": "Static public tests leak into training data (inflating benign scores via memorization) while weak prompting or refusal masks dangerous capabilities that simple fine-tuning later reveals.",
+    "why_that_matters": "A safety release decision is only as trustworthy as its lower bound on worst-case capability under realistic adversarial elicitation on genuinely held-out samples.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Inspecting a car's brakes by driving it 5 mph in an empty parking lot instead of testing emergency stops on a wet highway with a heavy load.",
+    "disproof_test": "If a model scores 14% on a dangerous task under a naive zero-shot prompt but jumps above 70% after 50 fine-tuning steps or tool access, the initial evaluation severely underestimated risk."
+  },
+  "familiar_situation": {
+    "example": "Publishing the exact driving-test questions online so students memorize the key without ever practicing highway merging.",
+    "what_analogy_does_not_preserve": "Human drivers cannot be trivially fine-tuned in ten minutes to strip away their safety habits the way open-weight models can."
+  },
+  "concepts": [
+    {
+      "word": "quiz",
+      "meaning": "A fixed set of test questions used to check what a system can or will do."
+    },
+    {
+      "word": "leak",
+      "meaning": "Test questions slipping into training files so the system memorizes answers ahead of time."
+    },
+    {
+      "word": "hidden",
+      "meaning": "Abilities that stay quiet under polite prompts but surface when tools or tuning are added."
+    },
+    {
+      "word": "stress",
+      "meaning": "Pushing a system with hard multi-step tasks, tools, and adversarial prompts."
+    },
+    {
+      "word": "fresh",
+      "meaning": "Held-out private test items that never appeared in public training data."
+    }
+  ],
+  "relationships": [
+    "Public benchmark contamination inflates safety scores without improving real generalization.",
+    "Active capability elicitation narrows the gap between naive zero-shot scores and true worst-case capability."
+  ],
+  "mechanism": [
+    "Keep evaluation suites strictly private and rotated so training corpora cannot memorize test items.",
+    "Elicit latent capabilities with realistic tool scaffolding, multi-turn pressure, and light fine-tuning before release.",
+    "Gate deployment on the elicited lower bound rather than the unassisted zero-shot score."
+  ],
+  "boundary": "No finite private evaluation can prove the absence of all unknown failure modes or future post-release elicitation recipes.",
+  "precise_terms": [
+    {
+      "term": "Capability elicitation",
+      "plain_anchor": "actively testing with tools, scaffolding, and fine-tuning to reveal hidden skills under stress"
+    },
+    {
+      "term": "Benchmark contamination",
+      "plain_anchor": "quiz items leaking into training files so scores reflect memory rather than safe habits"
+    }
+  ],
+  "evidence": {
+    "source": "raw-material/sources/harvard-cs2881-home.html",
+    "source_sha256": "70ad6df9a917fcdafbd83415bb8379d9cf73648697a418371d724af3c116ffec",
+    "inspection_scope": "selected_sections_read",
+    "source_spans": [
+      "raw-material/sources/harvard-cs2881-home.html: Frontier AI evaluations and risk assessment"
+    ],
+    "what_proof_does_not_establish": "Covers evaluation methodology from Harvard CS 2881; no finite eval can prove absence of unknown failure modes.",
+    "verification_script": "labs/lab05_evaluation_sandbagging_and_contamination.py"
+  },
+  "challenge": "Objection: Our model scored only 14% on the dangerous-task benchmark, so it cannot do real harm. Check: In labs/lab05_evaluation_sandbagging_and_contamination.py, elicitation crosses the 50% risk gate at 35 steps (0.6183) and hits 70.7% at 50 steps, while 75% public contamination produces a false-safe 90% public score despite 60% private safety.",
+  "transfer": {
+    "scenario": "A lab tests a new model on a public cyber-defense benchmark where it scores 15%, concludes it poses low risk, and releases weights. A week later, users add a bash tool and 100 examples and hit 80%.",
+    "question": "What failed in the pre-release evaluation, and what guard would have caught it?"
+  },
+  "rubric": {
+    "strong": "Identifies under-elicitation and recommends held-out private evaluations combined with tool-assisted and fine-tuned capability elicitation before release.",
+    "partial": "Says the benchmark was too easy without naming the elicitation gap or private held-out suites.",
+    "misconception": "Treats a low zero-shot score as an upper bound on what a model can do."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

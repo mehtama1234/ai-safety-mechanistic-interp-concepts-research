@@ -1,0 +1,96 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "course_concept:safety-scalable-oversight",
+  "kind": "course_lecture",
+  "domain_id": "ai-safety-mechanistic-interp-concepts-research",
+  "title": "Why Checking a Structured Debate Can Stay Easy Even When Solving Is Hard",
+  "question_and_purpose": "How can a human judge reliably grade an assistant that knows more about a complex topic than the judge does?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "check",
+    "flaw",
+    "two",
+    "judge",
+    "persuade"
+  ],
+  "layer_1_plain_answer": "Finding one narrow flaw is often much easier than writing a whole complex answer from scratch. Putting two competing assistants in front of a judge lets each side point straight to the other side's weakest step. The judge then only has to check that single highlighted step. However, if a slick speaker can persuade the judge more easily than the honest side can prove a flaw, the liar wins.",
+  "why_ladder": {
+    "what_changed": "Scalable oversight protocols (debate, recursive decomposition, prover-verifier games) force strong models to expose short checkable sub-claims or critique each other for a weaker human judge.",
+    "why_it_helps": "When finding a flaw is easier than producing the whole solution from scratch, adversarial critique surfaces hidden errors that a weak judge would never spot alone.",
+    "why_that_matters": "As AI tasks surpass human speed and domain depth, naive human reading of long outputs breaks down unless verification scales faster than generation.",
+    "fundamental_limit": "information",
+    "simple_picture": "A jury that cannot run a forensic lab itself still uncovering a forged document when an opposing lawyer zooms straight to the mismatched ink date.",
+    "disproof_test": "If convincing rhetoric is easier to generate than refutation on a given topic, adversarial debate rewards the more persuasive liar instead of the truthful side."
+  },
+  "familiar_situation": {
+    "example": "A homeowner who cannot build a roof still catching a bad contractor when a second inspector points a flashlight directly at a cracked beam.",
+    "what_analogy_does_not_preserve": "A cracked wooden beam is physically visible once lit, whereas subtle errors in long proofs or code may still remain too technical for an unaided judge to verify."
+  },
+  "concepts": [
+    {
+      "word": "check",
+      "meaning": "Verifying one small claimed step rather than solving the whole problem."
+    },
+    {
+      "word": "flaw",
+      "meaning": "A concrete error or counterexample that invalidates a long argument."
+    },
+    {
+      "word": "two",
+      "meaning": "Two competing assistants incentivized to expose each other's mistakes."
+    },
+    {
+      "word": "judge",
+      "meaning": "The weaker human or smaller model deciding which side proved its claim."
+    },
+    {
+      "word": "persuade",
+      "meaning": "Winning the judge with smooth rhetoric rather than sound evidence."
+    }
+  ],
+  "relationships": [
+    "Adversarial critique compresses a long multi-step verification problem into checking a single highlighted step.",
+    "Rising persuasion bias erodes the judge's verification signal until debate performs worse than direct judging."
+  ],
+  "mechanism": [
+    "Have two strong models propose and critique competing answers or sub-claims.",
+    "Narrow the disagreement down to one concrete, localized step or counterexample.",
+    "Let the weaker judge verify that single step and penalize unsubstantiated rhetoric."
+  ],
+  "boundary": "When rhetoric or obfuscation outpaces the judge's ability to verify the highlighted step, debate rewards persuasion over truth.",
+  "precise_terms": [
+    {
+      "term": "Scalable oversight",
+      "plain_anchor": "protocols that let a weaker judge supervise stronger models by decomposing or debating claims"
+    },
+    {
+      "term": "Prover-verifier asymmetry",
+      "plain_anchor": "the gap where checking one pointed-out flaw is far cheaper than solving the whole task"
+    }
+  ],
+  "evidence": {
+    "source": "raw-material/sources/harvard-cs2881-home.html",
+    "source_sha256": "70ad6df9a917fcdafbd83415bb8379d9cf73648697a418371d724af3c116ffec",
+    "inspection_scope": "selected_sections_read",
+    "source_spans": [
+      "raw-material/sources/harvard-cs2881-home.html: Oversight, alignment, and evaluation"
+    ],
+    "what_proof_does_not_establish": "Covers theoretical and empirical oversight protocols from Harvard CS 2881; real-world persuasion gaps remain an open research problem.",
+    "verification_script": "labs/lab06_scalable_oversight_verification_asymmetry.py"
+  },
+  "challenge": "Objection: Two models arguing will just confuse a weak human judge even more. Check: In labs/lab06_scalable_oversight_verification_asymmetry.py, debate raises 40-step judge accuracy from 65.3% to 100% at zero persuasion bias, but crosses below direct judging at persuasion bias 0.80 (56.3%).",
+  "transfer": {
+    "scenario": "A non-specialist manager must approve a 5,000-line security patch written by an AI agent.",
+    "question": "Why does having a second adversarial AI hunt for exploit inputs help more than reading all 5,000 lines top to bottom, and when could that fail?"
+  },
+  "rubric": {
+    "strong": "Explains generation-vs-verification asymmetry and shows how adversarial critique surfaces checkable counterexamples, while noting the persuasion failure mode.",
+    "partial": "Suggests using a second AI reviewer without explaining verification asymmetry or failure conditions.",
+    "misconception": "Assumes two models debating always converge to the truth regardless of judge calibration."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

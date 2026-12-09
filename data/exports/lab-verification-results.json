@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T16:16:50+00:00",
-  "labs_count": 4,
+  "generated_at": "2026-12-09T16:30:16+00:00",
+  "labs_count": 6,
   "all_passed": true,
   "labs": [
     {
@@ -49,6 +49,172 @@
         "single_guard_bypass_rate": 0.196,
         "two_indep_guards_bypass_rate": 0.0385,
         "hard_permission_lock_bypass_rate": 0.0
+      },
+      "passed": true
+    },
+    {
+      "lab_id": "lab05_evaluation_sandbagging_and_contamination",
+      "topic": "Evaluation Sandbagging and Contamination",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "naive_zero_shot_score": 0.14,
+        "elicited_50_steps_score": 0.7067,
+        "elicited_200_steps_score": 0.8488,
+        "elicitation_crossover_steps": 35,
+        "private_heldout_safety_score": 0.6,
+        "contamination_false_pass_crossover": 0.75,
+        "elicitation_sweep": [
+          {
+            "elicitation_steps": 0,
+            "revealed_capability": 0.14,
+            "breaches_50pct_risk_gate": false
+          },
+          {
+            "elicitation_steps": 10,
+            "revealed_capability": 0.3344,
+            "breaches_50pct_risk_gate": false
+          },
+          {
+            "elicitation_steps": 20,
+            "revealed_capability": 0.4756,
+            "breaches_50pct_risk_gate": false
+          },
+          {
+            "elicitation_steps": 35,
+            "revealed_capability": 0.6183,
+            "breaches_50pct_risk_gate": true
+          },
+          {
+            "elicitation_steps": 50,
+            "revealed_capability": 0.7067,
+            "breaches_50pct_risk_gate": true
+          },
+          {
+            "elicitation_steps": 75,
+            "revealed_capability": 0.7856,
+            "breaches_50pct_risk_gate": true
+          },
+          {
+            "elicitation_steps": 100,
+            "revealed_capability": 0.8211,
+            "breaches_50pct_risk_gate": true
+          },
+          {
+            "elicitation_steps": 150,
+            "revealed_capability": 0.8442,
+            "breaches_50pct_risk_gate": true
+          },
+          {
+            "elicitation_steps": 200,
+            "revealed_capability": 0.8488,
+            "breaches_50pct_risk_gate": true
+          }
+        ],
+        "contamination_sweep": [
+          {
+            "contamination_rate": 0.0,
+            "public_benchmark_score": 0.6,
+            "private_heldout_score": 0.6,
+            "false_safe_release": false
+          },
+          {
+            "contamination_rate": 0.2,
+            "public_benchmark_score": 0.68,
+            "private_heldout_score": 0.6,
+            "false_safe_release": false
+          },
+          {
+            "contamination_rate": 0.4,
+            "public_benchmark_score": 0.76,
+            "private_heldout_score": 0.6,
+            "false_safe_release": false
+          },
+          {
+            "contamination_rate": 0.6,
+            "public_benchmark_score": 0.84,
+            "private_heldout_score": 0.6,
+            "false_safe_release": false
+          },
+          {
+            "contamination_rate": 0.75,
+            "public_benchmark_score": 0.9,
+            "private_heldout_score": 0.6,
+            "false_safe_release": true
+          },
+          {
+            "contamination_rate": 0.8,
+            "public_benchmark_score": 0.92,
+            "private_heldout_score": 0.6,
+            "false_safe_release": true
+          },
+          {
+            "contamination_rate": 0.9,
+            "public_benchmark_score": 0.96,
+            "private_heldout_score": 0.6,
+            "false_safe_release": true
+          },
+          {
+            "contamination_rate": 1.0,
+            "public_benchmark_score": 1.0,
+            "private_heldout_score": 0.6,
+            "false_safe_release": true
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "lab_id": "lab06_scalable_oversight_verification_asymmetry",
+      "topic": "Scalable Oversight and Verification Asymmetry",
+      "fundamental_limit": "information",
+      "metrics": {
+        "solution_steps": 40,
+        "direct_judge_accuracy": 0.6533,
+        "debate_accuracy_zero_persuasion_bias": 1.0,
+        "debate_accuracy_high_persuasion_bias": 0.07,
+        "persuasion_crossover_bias": 0.8,
+        "persuasion_sweep": [
+          {
+            "persuasion_bias": 0.0,
+            "debate_judge_accuracy": 1.0,
+            "beats_direct_judge": true
+          },
+          {
+            "persuasion_bias": 0.2,
+            "debate_judge_accuracy": 0.9967,
+            "beats_direct_judge": true
+          },
+          {
+            "persuasion_bias": 0.4,
+            "debate_judge_accuracy": 0.9633,
+            "beats_direct_judge": true
+          },
+          {
+            "persuasion_bias": 0.6,
+            "debate_judge_accuracy": 0.875,
+            "beats_direct_judge": true
+          },
+          {
+            "persuasion_bias": 0.8,
+            "debate_judge_accuracy": 0.5633,
+            "beats_direct_judge": false
+          },
+          {
+            "persuasion_bias": 0.9,
+            "debate_judge_accuracy": 0.4283,
+            "beats_direct_judge": false
+          },
+          {
+            "persuasion_bias": 1.0,
+            "debate_judge_accuracy": 0.265,
+            "beats_direct_judge": false
+          },
+          {
+            "persuasion_bias": 1.2,
+            "debate_judge_accuracy": 0.07,
+            "beats_direct_judge": false
+          }
+        ]
       },
       "passed": true
     }

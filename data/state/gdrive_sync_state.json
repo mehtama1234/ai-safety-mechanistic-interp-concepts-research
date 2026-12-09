@@ -5,64 +5,94 @@
     "adversarial-jailbreaks-and-defense-in-depth-clean-writeup.md": {
       "id": "1YgwmgbEwDySFjyGoG0Jl8qu5A01bPNPj1B_7zyxaTng",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:16:55+00:00"
+      "updated_at": "2026-12-09T16:31:31+00:00"
     },
     "adversarial-jailbreaks-and-defense-in-depth-notebooklm-source.md": {
       "id": "1JbB6z1E4X9Mr1P2gvhm_ErSDbscF9HWb1Oup_oUWzvo",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:16:57+00:00"
+      "updated_at": "2026-12-09T16:31:34+00:00"
     },
     "causal-activation-patching-clean-writeup.md": {
       "id": "1B7bFCS8NO65Ns7qje8XC5SGO3-TkwGwRObQ5KsH0CC4",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:01+00:00"
+      "updated_at": "2026-12-09T16:31:38+00:00"
     },
     "causal-activation-patching-notebooklm-source.md": {
       "id": "1hVY0yi6oSl75STeI_-xJ1G_nG45Pi8HQtOLe9ashziw",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:03+00:00"
+      "updated_at": "2026-12-09T16:31:40+00:00"
     },
     "sparse-autoencoders-feature-unmixing-clean-writeup.md": {
       "id": "17marhnXpAXUzSF6-pdAc3XHfovjAvx06V3n-IwG9a0E",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:06+00:00"
+      "updated_at": "2026-12-09T16:31:55+00:00"
     },
     "sparse-autoencoders-feature-unmixing-notebooklm-source.md": {
       "id": "1GQjn1HuMn-ebXuIEJjLlFpcafgi_agEYYdoXItyBQhI",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:09+00:00"
+      "updated_at": "2026-12-09T16:31:58+00:00"
     },
     "superposition-and-polysemanticity-clean-writeup.md": {
       "id": "1i_yXePrd00rGj_jh4dT0wHbb_XyUo8CYiPZxXtqNkSQ",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:12+00:00"
+      "updated_at": "2026-12-09T16:32:00+00:00"
     },
     "superposition-and-polysemanticity-notebooklm-source.md": {
       "id": "10pSCARXZ782RikMs8DqKXdOsH50ZQtepW6bcw5R_1Dg",
       "as_gdoc": true,
-      "updated_at": "2026-12-09T16:17:15+00:00"
+      "updated_at": "2026-12-09T16:32:02+00:00"
     },
     "adversarial-jailbreaks-and-defense-in-depth-podcast-prompt.txt": {
       "id": "19TWSqlyD3gCxHMj8TnkCLs3n3guq1p8K",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:17:16+00:00"
+      "updated_at": "2026-12-09T16:32:03+00:00"
     },
     "causal-activation-patching-podcast-prompt.txt": {
       "id": "1tWj3vMbnh_oh9930pu0nOzmKlehoD9an",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:17:17+00:00"
+      "updated_at": "2026-12-09T16:32:04+00:00"
     },
     "sparse-autoencoders-feature-unmixing-podcast-prompt.txt": {
       "id": "1Cnh4_A0ltgRtD3DQ5U_FoSjpCdN-uHiE",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:17:18+00:00"
+      "updated_at": "2026-12-09T16:32:07+00:00"
     },
     "superposition-and-polysemanticity-podcast-prompt.txt": {
       "id": "1GfYXZZYkXTY1cxvWMciB_W-xWGUyZjrx",
       "as_gdoc": false,
-      "updated_at": "2026-12-09T16:17:20+00:00"
+      "updated_at": "2026-12-09T16:32:07+00:00"
+    },
+    "evaluation-sandbagging-and-contamination-clean-writeup.md": {
+      "id": "1wC-1G5a4VZEKMzzKSf9KYV1SZ69ajGyOk6_7uweBj9I",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:31:42+00:00"
+    },
+    "evaluation-sandbagging-and-contamination-notebooklm-source.md": {
+      "id": "1OYRFKazlHvzzYCYT-FAZN9r-dAYYfF_XH4GwrBiweMo",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:31:46+00:00"
+    },
+    "scalable-oversight-verification-asymmetry-clean-writeup.md": {
+      "id": "112xd1dlNX5OMdHYClLtH4Sfzo5ImqpmHoEQrdOpPMZ8",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:31:49+00:00"
+    },
+    "scalable-oversight-verification-asymmetry-notebooklm-source.md": {
+      "id": "18wJBPigFfUuEiyXlfkSUhBXW2p1FZXyav_NaS9YFFSg",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:31:52+00:00"
+    },
+    "evaluation-sandbagging-and-contamination-podcast-prompt.txt": {
+      "id": "1d1glQeISw2R5V8bXoTi4bAea4co5c-Tr",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:32:05+00:00"
+    },
+    "scalable-oversight-verification-asymmetry-podcast-prompt.txt": {
+      "id": "1msubvO8BMVDdSkJjuTWLo7jUkXF-FjK9",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:32:06+00:00"
     }
   },
   "subfolder_url": "https://drive.google.com/drive/folders/1ookHqgN3ipeQfnTFPXlUrhTYPOmuAiAK",
-  "updated_at": "2026-12-09T16:17:20+00:00"
+  "updated_at": "2026-12-09T16:32:07+00:00"
 }
