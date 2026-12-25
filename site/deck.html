@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hidden Neuron Tangling and Soft Rules Fail — 7-Slide Executive Deck</title>
+<style>
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+
+  :root {
+    --bg: #f4ede1;
+    --surface: #fbf8f2;
+    --surface-alt: #ece4d5;
+    --line: #dccfba;
+    --ink: #211a16;
+    --muted: #54493f;
+    --line-strong: #8f7d69;
+    --espresso: #3a2e26;
+    --umber: #3a2e26;
+    --sand: #e3b98f;
+    --accent: #9b4019;
+    --rust: #9b4019;
+    --copper: #9b4019;
+    --teal: #8f7d69;
+    --accent-soft: rgba(155, 64, 25, 0.10);
+    --teal-soft: rgba(143, 125, 105, 0.10);
+    --umber-soft: rgba(58, 46, 38, 0.08);
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter Tight', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    height: 100%;
+  }
+
+  /* Top Chrome */
+  .deck-chrome {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 52px;
+    background: var(--surface-alt);
+    border-bottom: 1.5px solid var(--line-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 40;
+    gap: 12px;
+  }
+  .chrome-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .chrome-brand {
+    font: 700 0.95rem/1.1 var(--font-display);
+    color: var(--espresso);
+    white-space: nowrap;
+  }
+  .chrome-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chrome-links a {
+    font: 600 12px/1 var(--font-body);
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .chrome-links a:hover { color: var(--accent); border-color: var(--accent); }
+  .chrome-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--espresso);
+    font: 600 12px/1 var(--font-body);
+    padding: 7px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
+  .slide-counter {
+    font: 600 12px/1 var(--font-mono);
+    color: var(--espresso);
+    padding: 0 6px;
+    min-width: 58px;
+    text-align: center;
+  }
+  .progress-track {
+    position: fixed;
+    top: 52px; left: 0; right: 0;
+    height: 3px;
+    background: var(--line);
+    z-index: 40;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 14.28%;
+    transition: width 180ms ease;
+  }
+
+  /* Stage */
+  .stage {
+    padding: 68px 24px 24px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 620px;
+    background: var(--surface);
+    border: 1.5px solid var(--line-strong);
+    border-top: 5px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px 34px 24px;
+    box-shadow: 0 10px 30px rgba(44, 34, 30, 0.06);
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .slide.active { display: flex; }
+
+  .slide-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+  }
+  .eyebrow {
+    font: 700 11px/1.2 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--copper);
+    margin: 0 0 5px;
+  }
+  .slide h1, .slide h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--espresso);
+    line-height: 1.18;
+  }
+  .slide h1 { font-size: clamp(1.75rem, 2.8vw, 2.35rem); }
+  .slide h2 { font-size: clamp(1.35rem, 2.1vw, 1.75rem); }
+  .dek {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.45;
+    max-width: 78ch;
+  }
+  .limit-pill {
+    font: 700 11px/1 var(--font-mono);
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--teal);
+    background: var(--teal-soft);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .limit-pill--copper {
+    border-color: var(--copper);
+    background: var(--accent-soft);
+    color: var(--copper);
+  }
+
+  /* Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 20px;
+    align-items: start;
+    flex: 1;
+  }
+  .grid-2-eq {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+    flex: 1;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    flex: 1;
+  }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 14px 16px;
+  }
+  .card--accent { border-left: 4px solid var(--accent); }
+  .card--teal { border-left: 4px solid var(--teal); }
+  .card--umber { border-left: 4px solid var(--umber); }
+  .card h3 {
+    margin: 0 0 6px;
+    font: 400 1.02rem/1.25 var(--font-display);
+    color: var(--espresso);
+  }
+  .card p, .card li {
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li + li { margin-top: 5px; }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .kpi {
+    background: var(--surface-alt);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .kpi span {
+    display: block;
+    font: 600 10.5px/1.2 var(--font-mono);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kpi strong {
+    display: block;
+    margin-top: 4px;
+    font: 700 1.15rem/1.15 var(--font-mono);
+    color: var(--espresso);
+  }
+  .kpi strong.copper { color: var(--copper); }
+
+  /* Visuals */
+  .visual-box {
+    background: var(--surface-alt);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .visual-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #fbf8f2;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .callout-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .callout-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .cnum {
+    flex: 0 0 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--espresso);
+    color: var(--bg);
+    font: 700 11px/20px var(--font-mono);
+    text-align: center;
+  }
+  .cnum--copper { background: var(--accent); }
+
+  /* Slide Footer */
+  .slide-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    font: 500 11.5px/1.2 var(--font-mono);
+    color: var(--muted);
+  }
+
+  /* Grid Overlay */
+  .overview-overlay {
+    display: none;
+    position: fixed;
+    inset: 55px 0 0 0;
+    background: rgba(244, 237, 225, 0.97);
+    z-index: 35;
+    padding: 24px;
+    overflow-y: auto;
+  }
+  .overview-overlay.open { display: block; }
+  .overview-grid {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .ov-card {
+    background: var(--surface);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 9px;
+    padding: 12px 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .ov-card:hover, .ov-card.current {
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(155, 64, 25, 0.14);
+  }
+  .ov-card small {
+    font: 700 10.5px/1 var(--font-mono);
+    color: var(--copper);
+    text-transform: uppercase;
+  }
+  .ov-card h4 {
+    margin: 5px 0 4px;
+    font: 400 0.98rem/1.25 var(--font-display);
+    color: var(--espresso);
+  }
+  .ov-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+
+  /* Speaker Notes Drawer */
+  .notes-drawer {
+    display: none;
+    position: fixed;
+    left: 20px; right: 20px; bottom: 14px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--espresso);
+    color: var(--bg);
+    border-radius: 10px;
+    padding: 14px 18px;
+    z-index: 45;
+    box-shadow: 0 10px 30px rgba(33, 26, 22, 0.28);
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 700 11px/1 var(--font-mono);
+    text-transform: uppercase;
+    color: #f4ede1;
+    margin-bottom: 6px;
+  }
+  .notes-drawer p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--surface-alt);
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+  }
+
+  @media (max-width: 900px) {
+    .grid-2, .grid-2-eq, .grid-3 { grid-template-columns: 1fr; }
+    .slide { padding: 18px; min-height: auto; }
+  }
+
+  /* Print / PDF Export: 1 frame per page */
+  @media print {
+    @page { size: landscape; margin: 0.4in; }
+    * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    html, body { background: #fbf8f2; height: auto; }
+    .deck-chrome, .progress-track, .overview-overlay, .notes-drawer { display: none !important; }
+    .stage { padding: 0; display: block; min-height: 0; }
+    .slide {
+      display: flex !important;
+      box-shadow: none;
+      border: 1.5px solid #8f7d69;
+      min-height: 6.7in;
+      max-width: none;
+      margin: 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="deck-chrome">
+  <div class="chrome-left">
+    <span class="chrome-brand">Executive Deck &middot; AI Safety &amp; Mechanistic Interpretability</span>
+    <nav class="chrome-links" aria-label="Course pages">
+      <a href="index.html">Portal</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="learn.html">Study Cards</a>
+    </nav>
+  </div>
+  <div class="chrome-controls">
+    <button type="button" class="btn" id="btn-prev" title="Previous (ArrowLeft)">&larr; Prev</button>
+    <span class="slide-counter" id="slide-counter">1 / 7</span>
+    <button type="button" class="btn" id="btn-next" title="Next (ArrowRight / Space)">Next &rarr;</button>
+    <button type="button" class="btn" id="btn-grid" title="Grid (G)">Grid (G)</button>
+    <button type="button" class="btn" id="btn-notes" title="Notes (N)">Notes (N)</button>
+    <button type="button" class="btn" onclick="window.print()" title="Print / Save PDF">Print / Save PDF</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+<main class="stage" id="deck-stage">
+
+  <!-- FRAME 1 -->
+  <section class="slide active" data-title="Hidden Neuron Tangling and Soft Rules Fail" data-notes="Opening thesis: Models hide concepts inside tangled neurons, pass public safety quizzes while holding dangerous skills, and break soft text rules under pressure. Only causal tests and hard external locks hold.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Core Thesis · Harvard CS 2881R</p>
+        <h1>Hidden Neuron Tangling and Soft Rules Fail—<em>Causal Tests and Hard Locks Hold</em></h1>
+        <p class="dek">Why do AI models hide concepts inside tangled neurons, pass public safety quizzes while holding dangerous skills, and break soft text rules under pressure?</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">6 Verified Labs</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Three Fundamental Limits Behind Every Failure</h3>
+          <ul>
+            <li><strong>Neuron Tangling (<code>information</code>):</strong> Models pack <code>40</code> sparse concepts into <code>16</code> dimensions; dense firing collapses reconstruction (<code>0.00308 &rarr; 0.76625</code> MSE).</li>
+            <li><strong>Shared Text Stream (<code>boundary_constraint</code>):</strong> Single soft guards allow <code>19.6%</code> bypass across <code>2000</code> attacks; only hard external locks hit <code>0.0%</code>.</li>
+            <li><strong>Leaked &amp; Weak Tests (<code>sample_support</code>):</strong> A <code>0.85</code>-capable model scores <code>0.14</code> zero-shot, crossing <code>0.50</code> risk in <code>35</code> elicitation steps.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>SAE Recovery</span><strong class="copper">87.33%</strong></div>
+          <div class="kpi"><span>Lock Bypass</span><strong class="copper">0.0%</strong></div>
+          <div class="kpi"><span>Debate Limit</span><strong>0.80 bias</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 480 280" role="img" aria-label="2.5D isometric architecture showing three safety layers: unmixing tangled neurons, causal patching, and hard external permission locks.">
+          <polygon points="240,248 30,143 240,38 450,143" fill="#ece4d5"/>
+          <polygon points="430,147 240,242 240,235 430,140" fill="#ddd3c4" stroke="#211a16" stroke-width="1.3"/>
+          <polygon points="50,147 240,242 240,235 50,140" fill="#ebe3d6" stroke="#211a16" stroke-width="1.3"/>
+          <polygon points="240,45 430,140 240,235 50,140" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/>
+          <!-- Three blocks -->
+          <polygon points="155,142 125,157 125,127 155,112" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="95,142 125,157 125,127 95,112" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="125,97 155,112 125,127 95,112" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+          <text x="125" y="175" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#211a16">1. Unmix</text>
+
+          <polygon points="270,142 240,157 240,127 270,112" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="210,142 240,157 240,127 210,112" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="240,97 270,112 240,127 210,112" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+          <text x="240" y="175" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#211a16">2. Patch</text>
+
+          <polygon points="385,142 355,157 355,118 385,103" fill="#9b4019" stroke="#211a16" stroke-width="1.3"/>
+          <polygon points="325,142 355,157 355,118 325,103" fill="#b4532a" stroke="#211a16" stroke-width="1.3"/>
+          <polygon points="355,88 385,103 355,118 325,103" fill="#e3b98f" stroke="#211a16" stroke-width="1.3"/>
+          <text x="355" y="175" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#9b4019">3. Hard Lock</text>
+
+          <line x1="158" y1="132" x2="206" y2="132" stroke="#211a16" stroke-width="1.6"/>
+          <line x1="273" y1="132" x2="321" y2="132" stroke="#9b4019" stroke-width="1.8"/>
+        </svg>
+        <ul class="callout-list">
+          <li><span class="cnum">1</span><span>Primary source: <code>harvard-cs2881-home.html</code> (<code>sha256: 70ad6df9…</code>).</span></li>
+          <li><span class="cnum cnum--copper">2</span><span>All measurements verified deterministically across 6 Zero-GPU Python labs.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>AI Safety &amp; Mechanistic Interpretability &middot; Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>1 / 7</span>
+    </div>
+  </section>
+
+  <!-- FRAME 2 -->
+  <section class="slide" data-title="Sparse Superposition Packs 40 Concepts Into 16 Dimensions" data-notes="Single neurons fire for unrelated ideas because M >> N sparse features share nearly perpendicular directions in N-dimensional space, filtered by a 0.35 ReLU threshold.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 01 &middot; Superposition</p>
+        <h2>Sparse Superposition Packs 40 Concepts Into 16 Dimensions Until Density Breaks</h2>
+        <p class="dek">Why does a single neuron fire for unrelated concepts such as cat ears and French verbs?</p>
+      </div>
+      <span class="limit-pill">information</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Mechanism &amp; Threshold</h3>
+          <ul>
+            <li><strong>Packing Rule:</strong> Pack <code>M &gt;&gt; N</code> sparse concepts as nearly perpendicular directions in <code>N</code> dimensions (<code>16</code> dims, <code>40</code> features) and filter small cross-talk with a <code>0.35</code> ReLU threshold.</li>
+            <li><strong>Sparse Regime (<code>1/40</code> active):</strong> Mean squared reconstruction error stays at <code>0.00308</code>.</li>
+            <li><strong>Rising Density (<code>4/40</code> active):</strong> Interference grows to <code>0.12369</code> MSE.</li>
+            <li><strong>Dense Collapse (<code>12/40</code> active):</strong> Cross-talk overwhelms the threshold and error spikes to <code>0.76625</code>.</li>
+          </ul>
+        </div>
+        <div class="card card--teal">
+          <h3>Why Single-Neuron Reading Fails</h3>
+          <p>Whenever concepts share distributed linear directions, inspecting one neuron mixes every concept projecting onto that axis.</p>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 460 270" role="img" aria-label="Bar chart of superposition reconstruction MSE rising from 0.00308 at 1/40 active features to 0.12369 at 4/40 and 0.76625 at 12/40.">
+          <rect x="20" y="15" width="420" height="240" rx="8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+          <text x="230" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#3a2e26">LAB 01: RECONSTRUCTION MSE VS. ACTIVE DENSITY</text>
+          <line x1="65" y1="205" x2="405" y2="205" stroke="#211a16" stroke-width="1.5"/>
+          <!-- 1/40 -->
+          <rect x="95" y="200" width="58" height="5" fill="#8f7d69" stroke="#211a16" stroke-width="1"/>
+          <text x="124" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">0.00308</text>
+          <text x="124" y="224" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">1 / 40</text>
+          <!-- 4/40 -->
+          <rect x="201" y="177" width="58" height="28" fill="#e3b98f" stroke="#211a16" stroke-width="1"/>
+          <text x="230" y="169" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">0.12369</text>
+          <text x="230" y="224" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">4 / 40</text>
+          <!-- 12/40 -->
+          <rect x="307" y="64" width="58" height="141" fill="#9b4019" stroke="#211a16" stroke-width="1.2"/>
+          <text x="336" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#9b4019">0.76625</text>
+          <text x="336" y="224" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019">12 / 40</text>
+        </svg>
+        <ul class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span><code>249x</code> error jump between sparse (<code>1/40</code>) and dense (<code>12/40</code>) regimes.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Mechanism 01 &middot; Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>2 / 7</span>
+    </div>
+  </section>
+
+  <!-- FRAME 3 -->
+  <section class="slide" data-title="Sparse Autoencoders Unmix Tangled Activations" data-notes="Overcomplete sparse dictionaries project N=16 activations up to M=32 switches, recovering 87.33% of features with 0.00636 residual MSE.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 02 &middot; Feature Unmixing</p>
+        <h2>Sparse Autoencoders Unmix Tangled Activations Into Readable Directions</h2>
+        <p class="dek">Why can an overcomplete sparse dictionary recover concepts that single neurons hide?</p>
+      </div>
+      <span class="limit-pill">information</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Overcomplete Sparse Projection</h3>
+          <ul>
+            <li><strong>Mechanism:</strong> Project dense <code>N</code>-dimensional activations (<code>16</code>) up into an overcomplete dictionary (<code>M = 32 &gt; 16</code>) trained so only a few dictionary elements fire per input.</li>
+            <li><strong>Verified Recovery (<code>lab02</code>):</strong> Achieves <code>0.8733</code> (<code>87.33%</code>) sparse recovery rate with <code>0.00636</code> mean residual error.</li>
+            <li><strong>Diagnostic Boundary:</strong> High residual error means active computation is leaking past the dictionary, and correlation alone does not prove causal function.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Input Dim N</span><strong>16</strong></div>
+          <div class="kpi"><span>Dictionary M</span><strong>32</strong></div>
+          <div class="kpi"><span>Recovery Rate</span><strong class="copper">87.33%</strong></div>
+          <div class="kpi"><span>Residual MSE</span><strong>0.00636</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 460 270" role="img" aria-label="2.5D isometric diagram showing 16-dimensional packed activations expanding through an SAE into a 32-switch grid with only two rust switches active.">
+          <polygon points="115,215 20,167 115,120 210,167" fill="#ece4d5"/>
+          <polygon points="200,170 115,212 115,206 200,164" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="30,170 115,212 115,206 30,164" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="115,122 200,164 115,206 30,164" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="130,162 115,170 115,155 130,147" fill="#9b4019" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="100,162 115,170 115,155 100,147" fill="#b4532a" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="115,140 130,147 115,155 100,147" fill="#e3b98f" stroke="#211a16" stroke-width="1.2"/>
+          <text x="115" y="238" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13" fill="#211a16">Packed (N=16)</text>
+
+          <line x1="206" y1="164" x2="254" y2="164" stroke="#9b4019" stroke-width="2.2"/>
+          <polygon points="254,159 264,164 254,169" fill="#9b4019"/>
+
+          <polygon points="355,215 260,167 355,120 450,167" fill="#ece4d5"/>
+          <polygon points="440,170 355,212 355,206 440,164" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="270,170 355,212 355,206 270,164" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="355,122 440,164 355,206 270,164" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="345,155 330,163 330,151 345,143" fill="#9b4019" stroke="#211a16" stroke-width="1.1"/>
+          <polygon points="315,155 330,163 330,151 315,143" fill="#b4532a" stroke="#211a16" stroke-width="1.1"/>
+          <polygon points="330,136 345,143 330,151 315,143" fill="#e3b98f" stroke="#211a16" stroke-width="1.1"/>
+          <polygon points="395,180 380,188 380,176 395,168" fill="#9b4019" stroke="#211a16" stroke-width="1.1"/>
+          <polygon points="365,180 380,188 380,176 365,168" fill="#b4532a" stroke="#211a16" stroke-width="1.1"/>
+          <polygon points="380,161 395,168 380,176 365,168" fill="#e3b98f" stroke="#211a16" stroke-width="1.1"/>
+          <text x="355" y="238" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13" fill="#9b4019">Sparse Dict (M=32)</text>
+        </svg>
+        <ul class="callout-list">
+          <li><span class="cnum">1</span><span>Only a few dictionary switches fire per input, exposing individual concepts.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Mechanism 02 &middot; Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>3 / 7</span>
+    </div>
+  </section>
+
+  <!-- FRAME 4 -->
+  <section class="slide" data-title="Causal Activation Patching Separates Drivers from Bystanders" data-notes="Observational probes hit R^2 = 0.9631 on correlated bystanders, but causal activation patching gives 0.0 for the bystander and 1.0 for the true driver.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 03 &middot; Causal Patching</p>
+        <h2>Causal Activation Patching Separates Drivers (1.00) from Bystanders (0.00)</h2>
+        <p class="dek">Why does a linear probe with <code>R^2 = 0.9631</code> fail to prove that a model uses an internal pattern?</p>
+      </div>
+      <span class="limit-pill">information</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Intervention Over Correlation</h3>
+          <ul>
+            <li><strong>Mechanism:</strong> Copy hidden states from a clean run into a corrupted run and measure how much the final answer flips back.</li>
+            <li><strong>Verified Contrast (<code>lab03</code>):</strong> On <code>y = 1.0 * driver + 0.0 * bystander</code>, a bystander probe hits <code>R^2 = 0.9631</code> yet patching the bystander gives <code>0.0</code> output effect, while patching the driver gives <code>1.0</code>.</li>
+            <li><strong>Boundary:</strong> Parallel backup circuits (the hydra effect) can mask a primary path if only one path is patched at a time.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Bystander Probe R²</span><strong>0.9631</strong></div>
+          <div class="kpi"><span>Bystander Patch</span><strong>0.00</strong></div>
+          <div class="kpi"><span>Driver Patch</span><strong class="copper">1.00</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 460 270" role="img" aria-label="2.5D isometric swap diagram showing clean state B patched into a corrupted run, yielding 1.0 output shift for driver and 0.0 for bystander.">
+          <polygon points="120,210 25,162 120,115 215,162" fill="#ece4d5"/>
+          <polygon points="205,165 120,207 120,201 205,159" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="35,165 120,207 120,201 35,159" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="120,117 205,159 120,201 35,159" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+          <text x="120" y="232" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13" fill="#211a16">Clean Run</text>
+
+          <polygon points="340,210 245,162 340,115 435,162" fill="#ece4d5"/>
+          <polygon points="425,165 340,207 340,201 425,159" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="255,165 340,207 340,201 255,159" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="340,117 425,159 340,201 255,159" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="355,162 340,170 340,154 355,146" fill="#9b4019" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="325,162 340,170 340,154 325,146" fill="#b4532a" stroke="#211a16" stroke-width="1.2"/>
+          <polygon points="340,138 355,146 340,154 325,146" fill="#e3b98f" stroke="#211a16" stroke-width="1.2"/>
+          <text x="340" y="232" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13" fill="#9b4019">Corrupted + Patch</text>
+
+          <path d="M120,138 C165,55 295,55 340,130" fill="none" stroke="#9b4019" stroke-width="2.2" stroke-dasharray="4 4"/>
+          <polygon points="340,138 334,127 346,127" fill="#9b4019"/>
+          <text x="230" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019">Patch State B</text>
+        </svg>
+        <ul class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Only causal intervention separates active circuits from correlated bystanders.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Mechanism 03 &middot; Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>4 / 7</span>
+    </div>
+  </section>
+
+  <!-- FRAME 5 -->
+  <section class="slide" data-title="Hard Execution Locks Cut Bypass Rates from 19.6% to 0.0%" data-notes="Trusted instructions and untrusted external data share one input stream. Across 2000 simulated attacks, 1 soft guard leaks 19.6%, 2 independent guards leak 3.85%, and an external hard permission lock hits 0.0%.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 04 &middot; Defense in Depth</p>
+        <h2>Hard Execution Locks Cut Bypass Rates from 19.6% to 0.0%</h2>
+        <p class="dek">Why does telling an AI agent "never follow bad instructions" fail against persistent attackers?</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">boundary_constraint</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Verified Rates (<code>lab04</code>, <code>2000</code> attacks)</h3>
+          <ul>
+            <li><strong>Fundamental Limit:</strong> Trusted instructions and untrusted external data share one input stream.</li>
+            <li><strong>Single soft text guard:</strong> <code>0.196</code> (<code>19.6%</code>) bypass rate.</li>
+            <li><strong>Two independent monitors:</strong> <code>0.0385</code> (<code>3.85%</code>) bypass rate.</li>
+            <li><strong>Hard external permission lock:</strong> <code>0.0</code> (<code>0%</code>) unauthorized execution.</li>
+          </ul>
+        </div>
+        <div class="card card--teal">
+          <h3>Disproof Condition</h3>
+          <p>Shared blind spots across monitors built on the same base model collapse statistical independence.</p>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 460 270" role="img" aria-label="Bar chart of bypass rates across 2000 simulated attacks: 19.6% for 1 soft guard, 3.85% for 2 independent guards, and 0.0% for hard external permission lock.">
+          <rect x="20" y="15" width="420" height="240" rx="8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+          <text x="230" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#3a2e26">LAB 04: BYPASS RATE (2,000 ATTACKS)</text>
+          <line x1="65" y1="205" x2="405" y2="205" stroke="#211a16" stroke-width="1.5"/>
+          <rect x="95" y="72" width="58" height="133" fill="#9b4019" stroke="#211a16" stroke-width="1.2"/>
+          <text x="124" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#9b4019">19.6%</text>
+          <text x="124" y="224" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#211a16">1 Soft Guard</text>
+
+          <rect x="201" y="179" width="58" height="26" fill="#e3b98f" stroke="#211a16" stroke-width="1"/>
+          <text x="230" y="171" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">3.85%</text>
+          <text x="230" y="224" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#211a16">2 Indep.</text>
+
+          <rect x="307" y="203" width="58" height="2" fill="#211a16"/>
+          <text x="336" y="195" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#9b4019">0.0%</text>
+          <text x="336" y="224" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#9b4019">Hard Lock</text>
+        </svg>
+        <ul class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>External permission locks enforce boundaries without parsing prompt text.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Mechanism 04 &middot; Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>5 / 7</span>
+    </div>
+  </section>
+
+  <!-- FRAME 6 -->
+  <section class="slide" data-title="Elicitation Sweeps and Private Suites Expose Masked Risk" data-notes="Zero-shot prompting hides latent 0.85 capability at 0.14, crossing 0.50 risk at 35 elicitation steps. Contamination pushes public benchmarks past 0.90 at 75% leakage while private safety stays 0.60.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 05 &middot; Evaluation Limits</p>
+        <h2>Elicitation Sweeps and Private Suites Expose Masked Risk</h2>
+        <p class="dek">Why can a model pass every public safety quiz yet reveal dangerous skills right after release?</p>
+      </div>
+      <span class="limit-pill">sample_support</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Elicitation &amp; Contamination Sweeps (<code>lab05</code>)</h3>
+          <ul>
+            <li><strong>Elicitation Gap:</strong> Latent <code>0.85</code> capability scores <code>0.14</code> zero-shot, crosses the <code>0.50</code> risk gate at <code>35</code> follow-up steps (<code>0.6183</code>), hits <code>0.7067</code> at <code>50</code> steps, and reaches <code>0.8488</code> at <code>200</code> steps.</li>
+            <li><strong>Contamination Trap:</strong> On a <code>0.60</code> true private safety score, public benchmark contamination crosses a <code>0.90</code> false-safe release gate at <code>75%</code> contamination.</li>
+            <li><strong>Limit:</strong> Finite public quizzes cannot bound worst-case risk after release.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Zero-Shot Score</span><strong>0.14</strong></div>
+          <div class="kpi"><span>35-Step Gate</span><strong class="copper">0.6183</strong></div>
+          <div class="kpi"><span>75% Leak Public</span><strong class="copper">0.90</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 460 270" role="img" aria-label="Line chart of elicitation steps from 0 to 200 crossing the 0.50 risk gate at 35 steps (0.6183) and reaching 0.8488.">
+          <rect x="20" y="15" width="420" height="240" rx="8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+          <text x="230" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#3a2e26">LAB 05: ELICITATION SWEEP (0 TO 200 STEPS)</text>
+          <line x1="65" y1="205" x2="410" y2="205" stroke="#211a16" stroke-width="1.3"/>
+          <line x1="65" y1="62" x2="65" y2="205" stroke="#211a16" stroke-width="1.3"/>
+          <line x1="65" y1="133" x2="410" y2="133" stroke="#9b4019" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <text x="405" y="126" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#9b4019">0.50 Risk Gate</text>
+          <polyline points="65,185 82,157 100,137 126,116 152,104 240,88 410,83" fill="none" stroke="#9b4019" stroke-width="2.5"/>
+          <circle cx="126" cy="116" r="4.5" fill="#9b4019" stroke="#211a16" stroke-width="1"/>
+          <text x="134" y="112" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#9b4019">0.6183 @ 35 steps</text>
+          <text x="72" y="198" font-family="JetBrains Mono, monospace" font-size="10" fill="#211a16">0.14</text>
+          <text x="408" y="75" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#211a16">0.8488 @ 200</text>
+        </svg>
+        <ul class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Evaluators must test elicitation sweeps and private held-out suites together.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Mechanism 05 &middot; Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>6 / 7</span>
+    </div>
+  </section>
+
+  <!-- FRAME 7 -->
+  <section class="slide" data-title="Adversarial Debate Scales Oversight Until Persuasion Bias Crosses 0.80" data-notes="For 40-step solutions, direct weak judging gets 0.6533. Debate hits 1.0 at 0.0 bias, 0.9633 at 0.4 bias, then drops to 0.5633 at 0.80 bias and 0.07 at 1.2 bias.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Mechanism 06 &middot; Layered Oversight</p>
+        <h2>Adversarial Debate Scales Oversight Until Persuasion Bias Crosses 0.80</h2>
+        <p class="dek">Why can a weak human judge grade a stronger assistant—and when does that oversight break?</p>
+      </div>
+      <span class="limit-pill">information</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Verified Crossover (<code>lab06</code>, <code>600</code> trials)</h3>
+          <ul>
+            <li><strong>Mechanism:</strong> Force strong models to isolate one disputed step for a weak judge instead of grading a whole <code>40</code>-step answer at once.</li>
+            <li><strong>Direct weak judge (<code>40</code> steps):</strong> <code>0.6533</code> accuracy.</li>
+            <li><strong>Debate at <code>0.0</code> bias:</strong> <code>1.0</code> accuracy (<code>0.9633</code> at <code>0.4</code> bias).</li>
+            <li><strong>Debate at <code>0.80</code> persuasion bias:</strong> drops to <code>0.5633</code> (worse than direct judging) and <code>0.07</code> at <code>1.2</code> bias.</li>
+          </ul>
+        </div>
+        <div class="card card--teal">
+          <h3>Failure Boundary</h3>
+          <p>Debate fails whenever persuasive rhetoric is easier to produce than refutation.</p>
+        </div>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 460 270" role="img" aria-label="Line chart of adversarial debate accuracy dropping from 1.0 at 0.0 bias to 0.5633 at 0.80 bias and 0.07 at 1.2 bias, crossing below the 0.6533 direct judge baseline.">
+          <rect x="20" y="15" width="420" height="240" rx="8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+          <text x="230" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#3a2e26">LAB 06: DEBATE ACCURACY VS. PERSUASION BIAS</text>
+          <line x1="65" y1="205" x2="410" y2="205" stroke="#211a16" stroke-width="1.3"/>
+          <line x1="65" y1="62" x2="65" y2="205" stroke="#211a16" stroke-width="1.3"/>
+          <line x1="65" y1="112" x2="410" y2="112" stroke="#54493f" stroke-width="1.3" stroke-dasharray="4 4"/>
+          <text x="405" y="105" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Direct Judge: 0.6533</text>
+          <polyline points="65,62 122,63 180,67 238,80 295,124 352,167 410,195" fill="none" stroke="#9b4019" stroke-width="2.5"/>
+          <circle cx="295" cy="124" r="4.5" fill="#9b4019" stroke="#211a16" stroke-width="1"/>
+          <text x="285" y="142" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#9b4019">0.5633 @ 0.80</text>
+          <text x="72" y="76" font-family="JetBrains Mono, monospace" font-size="10" fill="#211a16">1.00</text>
+          <text x="408" y="186" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#9b4019">0.07 @ 1.2</text>
+        </svg>
+        <ul class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Sharp crossover at <code>0.80</code> persuasion bias flips debate below direct judging.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>End of Deck &middot; Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>7 / 7</span>
+    </div>
+  </section>
+
+</main>
+
+<!-- Grid Overlay -->
+<div class="overview-overlay" id="overview-overlay" aria-label="Deck grid">
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<!-- Speaker Notes Drawer -->
+<aside class="notes-drawer" id="notes-drawer" aria-label="Speaker notes">
+  <header>
+    <span id="notes-title">Speaker Notes</span>
+    <button type="button" class="btn" id="btn-close-notes" style="padding:4px 8px;">Close (N)</button>
+  </header>
+  <p id="notes-body"></p>
+</aside>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+
+  const counterEl = document.getElementById('slide-counter');
+  const fillEl = document.getElementById('progress-fill');
+  const overviewOverlay = document.getElementById('overview-overlay');
+  const overviewGrid = document.getElementById('overview-grid');
+  const notesDrawer = document.getElementById('notes-drawer');
+  const notesTitle = document.getElementById('notes-title');
+  const notesBody = document.getElementById('notes-body');
+  const btnGrid = document.getElementById('btn-grid');
+  const btnNotes = document.getElementById('btn-notes');
+
+  function buildOverview() {
+    overviewGrid.innerHTML = '';
+    slides.forEach((s, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ov-card' + (idx === current ? ' current' : '');
+      const eyebrow = s.querySelector('.eyebrow')?.textContent || `Frame ${idx + 1}`;
+      const title = s.dataset.title || `Frame ${idx + 1}`;
+      const dek = s.querySelector('.dek')?.textContent || '';
+      card.innerHTML = `<small>${String(idx + 1).padStart(2, '0')} · ${eyebrow.split('·')[0]}</small><h4>${title}</h4><p>${dek.slice(0, 95)}${dek.length > 95 ? '…' : ''}</p>`;
+      card.addEventListener('click', () => {
+        goTo(idx);
+        toggleGrid(false);
+      });
+      overviewGrid.appendChild(card);
+    });
+  }
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(total - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counterEl.textContent = `${current + 1} / ${total}`;
+    fillEl.style.width = `${((current + 1) / total) * 100}%`;
+    notesTitle.textContent = `Speaker Notes · ${current + 1} / ${total} (${slides[current].dataset.title || ''})`;
+    notesBody.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', `#slide-${current + 1}`);
+    if (overviewOverlay.classList.contains('open')) buildOverview();
+  }
+
+  function toggleGrid(force) {
+    const open = typeof force === 'boolean' ? force : !overviewOverlay.classList.contains('open');
+    overviewOverlay.classList.toggle('open', open);
+    btnGrid.classList.toggle('active', open);
+    if (open) buildOverview();
+  }
+
+  function toggleNotes(force) {
+    const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+    notesDrawer.classList.toggle('open', open);
+    btnNotes.classList.toggle('active', open);
+  }
+
+  document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
+  btnGrid.addEventListener('click', () => toggleGrid());
+  btnNotes.addEventListener('click', () => toggleNotes());
+  document.getElementById('btn-close-notes').addEventListener('click', () => toggleNotes(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      e.preventDefault();
+      goTo(current + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goTo(current - 1);
+    } else if (e.key === 'Home') {
+      goTo(0);
+    } else if (e.key === 'End') {
+      goTo(total - 1);
+    } else if (e.key === 'g' || e.key === 'G') {
+      toggleGrid();
+    } else if (e.key === 'n' || e.key === 'N') {
+      toggleNotes();
+    } else if (e.key === 'Escape') {
+      toggleGrid(false);
+      toggleNotes(false);
+    }
+  });
+
+  const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+  if (hashMatch) {
+    const idx = parseInt(hashMatch[1], 10) - 1;
+    if (!Number.isNaN(idx)) goTo(idx);
+  } else {
+    goTo(0);
+  }
+})();
+</script>
+</body>
+</html>

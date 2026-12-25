@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From Hidden Neuron Tangling to Hard Execution Locks in AI Safety — First-Principles Whitepaper</title>
+  <style>
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+
+    :root {
+      --bg: #f4ede1;
+      --surface: #fbf8f2;
+      --surface-alt: #ece4d5;
+      --line: #dccfba;
+      --ink: #211a16;
+      --muted: #54493f;
+      --line-strong: #8f7d69;
+      --espresso: #3a2e26;
+      --sand: #e3b98f;
+      --accent: #9b4019;
+      --rust: #9b4019;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter Tight', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg-paper: var(--bg);
+      --bg-surface: var(--surface-alt);
+      --bg-card: var(--surface);
+      --ink-primary: var(--ink);
+      --ink-heading: var(--espresso);
+      --ink-muted: var(--muted);
+      --accent-copper: var(--accent);
+      --accent-terracotta: var(--rust);
+      --accent-teal: var(--line-strong);
+      --border-warm: var(--line);
+      --border-strong: var(--line-strong);
+      --font-serif: var(--font-display);
+      --font-sans: var(--font-body);
+    }
+    h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+    }
+
+    /* Top utility bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(244, 237, 225, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .topbar-brand {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-print {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f4ede1;
+      background-color: var(--ink-heading);
+      border: 1px solid var(--ink-heading);
+      padding: 0.42rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-print:hover { background-color: var(--accent-copper); border-color: var(--accent-copper); }
+
+    .btn-link {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-heading);
+      text-decoration: none;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg-surface);
+    }
+    .btn-link:hover { border-color: var(--accent-copper); color: var(--accent-copper); }
+
+    /* Main container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.75rem 5rem;
+    }
+
+    /* Hero header */
+    .hero {
+      border-bottom: 2px solid var(--ink-heading);
+      padding-bottom: 2rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-copper);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1.12;
+      font-weight: 400;
+      color: var(--ink-heading);
+      margin: 0 0 1rem 0;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.48;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem 0;
+      max-width: 780px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-warm);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+    }
+    .meta-strip strong { color: var(--ink-heading); }
+
+    /* Abstract box */
+    .abstract-box {
+      background: var(--bg-surface);
+      border-left: 4px solid var(--accent-copper);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 2.25rem;
+    }
+    .abstract-box h2 {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-copper);
+      margin: 0 0 0.5rem 0;
+      border: none;
+      padding: 0;
+    }
+    .abstract-box p, .abstract-box li { font-size: 0.96rem; color: var(--ink-primary); }
+    .abstract-box p:last-child { margin-bottom: 0; }
+
+    /* Table of Contents */
+    .toc {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.75rem;
+    }
+    .toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin: 0 0 0.75rem 0;
+      font-weight: 600;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.45rem 1.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    .toc-grid a {
+      color: var(--ink-heading);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .toc-grid a:hover { color: var(--accent-copper); border-bottom-color: var(--accent-copper); }
+
+    /* Section Headings */
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      line-height: 1.22;
+      font-weight: 400;
+      color: var(--ink-heading);
+      margin: 3rem 0 1rem 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      line-height: 1.28;
+      font-weight: 400;
+      color: var(--ink-heading);
+      margin: 2rem 0 0.65rem 0;
+    }
+
+    p { margin: 0 0 1rem 0; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--bg-surface);
+      padding: 0.12em 0.36em;
+      border-radius: 4px;
+      color: var(--ink-heading);
+      border: 1px solid var(--border-warm);
+    }
+
+    /* Limit pill */
+    .limit-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: #f4ede1;
+      color: var(--accent-copper);
+      border: 1px solid #8f7d69;
+      vertical-align: middle;
+      margin-left: 0.35rem;
+    }
+    .limit-badge.teal {
+      background: #ece4d5;
+      color: var(--ink-muted);
+      border-color: #8f7d69;
+    }
+
+    /* Metric Strip */
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.85rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-top: 3px solid var(--accent-copper);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+    .metric-card.teal { border-top-color: var(--accent-teal); }
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink-heading);
+      line-height: 1.2;
+    }
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Figure + Numbered Callouts */
+    figure.visual-block {
+      margin: 2rem 0 2.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(44, 34, 30, 0.04);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .visual-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .visual-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-copper);
+    }
+    .visual-tag.teal { color: var(--ink-muted); }
+
+    .visual-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 400;
+      color: var(--ink-heading);
+      margin: 0;
+    }
+
+    .visual-media {
+      padding: 1rem 1.25rem 0.75rem;
+      background: #fbf8f2;
+      text-align: center;
+    }
+
+    .visual-media svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    figcaption.callout-panel {
+      padding: 1rem 1.25rem 1.25rem;
+      background: var(--bg-paper);
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .callout-lead {
+      font-size: 0.92rem;
+      color: var(--ink-heading);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .callout-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.6rem 1.15rem;
+    }
+
+    .callout-list li {
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: var(--ink-primary);
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+    }
+
+    .num-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      background: var(--accent-copper);
+      color: #f4ede1;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 0.1rem;
+    }
+    .num-pill.teal { background: var(--ink-heading); }
+
+    /* Causal takeaway box */
+    .causal-note {
+      background: #f4ede1;
+      border-left: 3px solid var(--accent-copper);
+      padding: 0.85rem 1.1rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.93rem;
+      break-inside: avoid;
+    }
+    .causal-note strong { color: var(--accent-copper); }
+
+    /* Summary Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.5rem 0 2.5rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-card);
+      break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th {
+      background: var(--bg-surface);
+      color: var(--ink-heading);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    td {
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--border-warm);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Print / PDF export rules */
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.6in 0.65in;
+      }
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      html { font-size: 10.5pt; background: #fbf8f2; }
+      body { background: #fbf8f2; }
+      .topbar { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      figure.visual-block, .metric-row, .causal-note, .abstract-box, .toc, .table-wrap {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .visual-block { box-shadow: none; border-color: #8f7d69; }
+      a { color: var(--ink-heading); text-decoration: none; }
+    }
+
+    .sd-ico { flex-shrink: 0; vertical-align: middle; }
+    h2.with-ico, h3.with-ico { display: inline-flex; align-items: center; gap: 9px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-brand">Research Monograph &middot; AI Safety &amp; Mechanistic Interpretability</div>
+    <div class="topbar-actions">
+      <a class="btn-link" href="index.html">Course Portal</a>
+      <a class="btn-link" href="deck.html">7-Slide Deck</a>
+      <a class="btn-link" href="learn.html">Study Cards</a>
+      <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="kicker">First-Principles Safety Whitepaper &middot; 6 Verified Mechanisms</div>
+      <h1>From Hidden Neuron Tangling to <em>Hard Execution Locks</em> in AI Safety</h1>
+      <p class="subtitle">
+        Why do AI models hide concepts inside tangled neurons, pass public safety quizzes while holding dangerous skills, and break soft text rules under pressure—and what measurable boundaries fix each failure?
+      </p>
+      <div class="meta-strip">
+        <span><strong>Course:</strong> Harvard CS 2881R (Fall 2026, Boaz Barak)</span>
+        <span><strong>Primary Source:</strong> <code>harvard-cs2881-home.html</code> (<code>sha256: 70ad6df9…</code>)</span>
+        <span><strong>Verification:</strong> 6/6 Deterministic Python Labs</span>
+      </div>
+    </section>
+
+    <section class="abstract-box">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke="#3a2e26"/></svg><span>Why Single-Neuron Checks and Soft Rules Mislead Auditors</span></h2>
+      <p>
+        A modern AI model stores learned habits inside giant lists of numbers called <strong>activations</strong>. When an auditor inspects one neuron or asks one polite test question, the model often misleads the check: single neurons mix unrelated ideas, public quizzes leak into training data, and soft text refusals give way to clever wording. Every mechanism in Harvard CS 2881R answers one of three fundamental limits: <strong>missing causal or internal information</strong> (<code>information</code>), <strong>shared input-instruction boundaries</strong> (<code>boundary_constraint</code>), and <strong>weak or leaked test samples</strong> (<code>sample_support</code>).
+      </p>
+    </section>
+
+    <section class="abstract-box" id="structural-realities" style="border-left-color: var(--accent-teal);">
+      <h2 class="with-ico" style="color: var(--ink-heading);"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8f7d69" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Three Structural Realities Behind Every Safety Failure</span></h2>
+      <ul style="margin: 0.5rem 0 0 1.25rem; padding: 0;">
+        <li><strong>Packed Concepts Outnumber Neurons:</strong> A layer has far fewer neurons (<code>N</code>) than real-world concepts (<code>M &gt;&gt; N</code>), so concepts share directions whenever few fire at once.</li>
+        <li><strong>Trusted Rules and Untrusted Inputs Share One Stream:</strong> Language models read system rules and user text in the exact same input stream, so text alone cannot build a hard wall.</li>
+        <li><strong>Verification Scales Better Than Reading Everything:</strong> Weak human judges lose track across long multi-step answers, yet can still spot one isolated error when two strong models challenge each other.</li>
+      </ul>
+    </section>
+
+    <nav class="toc" aria-label="Document sections">
+      <div class="toc-title">Six Verified Mechanisms</div>
+      <ol class="toc-grid">
+        <li><a href="#sec-1">1. Sparse Superposition Packs 40 Concepts Into 16 Dimensions</a></li>
+        <li><a href="#sec-2">2. Sparse Autoencoders Unmix Tangled Activations</a></li>
+        <li><a href="#sec-3">3. Causal Activation Patching Separates Drivers from Bystanders</a></li>
+        <li><a href="#sec-4">4. Hard Execution Locks Cut Bypass Rates from 19.6% to 0.0%</a></li>
+        <li><a href="#sec-5">5. Elicitation Sweeps and Private Suites Expose Masked Risk</a></li>
+        <li><a href="#sec-6">6. Adversarial Debate Scales Oversight Until Persuasion Crosses 0.80</a></li>
+        <li><a href="#sec-table">7. Verified Evidence Across All Six Python Labs</a></li>
+      </ol>
+    </nav>
+
+    <div class="metric-row">
+      <div class="metric-card">
+        <div class="metric-val">0.00308 &rarr; 0.76625</div>
+        <div class="metric-label">Superposition MSE as active density rises from 1/40 to 12/40</div>
+      </div>
+      <div class="metric-card teal">
+        <div class="metric-val">87.33%</div>
+        <div class="metric-label">Sparse autoencoder recovery across 16 &rarr; 32 dictionary</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">19.6% &rarr; 0.0%</div>
+        <div class="metric-label">Bypass drop from 1 soft text guard to hard external lock</div>
+      </div>
+      <div class="metric-card teal">
+        <div class="metric-val">0.80 Bias</div>
+        <div class="metric-label">Sharp persuasion boundary where debate falls below direct judging</div>
+      </div>
+    </div>
+
+    <!-- SECTION 1 & 2 -->
+    <section id="sec-1">
+      <h2>1. Sparse Superposition Packs 40 Concepts Into 16 Dimensions Until Density Breaks <span class="limit-badge">information</span></h2>
+      <p>
+        Why does a single neuron fire for unrelated ideas—such as cat ears and French verbs—instead of standing for one clean concept? Because models pack <code>M &gt;&gt; N</code> sparse features as nearly perpendicular directions inside <code>N</code>-dimensional activation space, using nonlinear thresholds (such as ReLU) to suppress small cross-talk interference.
+      </p>
+      <p>
+        In <code>lab01_superposition_and_polysemanticity</code>, packing <code>40</code> random unit directions into <code>16</code> dimensions with a <code>0.35</code> ReLU threshold keeps mean squared reconstruction error tiny (<code>0.00308</code>) when only <code>1/40</code> feature is active. At <code>4/40</code> active features, interference rises to <code>0.12369</code>. When <code>12/40</code> features fire densely together, cross-talk overwhelms the threshold and reconstruction collapses (<code>0.76625</code>).
+      </p>
+    </section>
+
+    <section id="sec-2">
+      <h2>2. Sparse Autoencoders Unmix Tangled Activations Into Readable Directions <span class="limit-badge">information</span></h2>
+      <p>
+        If superposition packs <code>40</code> concepts into <code>16</code> dimensions, how can an auditor pull them back apart? <strong>Sparse Autoencoders (SAEs)</strong> reverse superposition by projecting an <code>N</code>-dimensional activation vector up into a wider overcomplete dictionary (<code>M &gt;&gt; N</code>) trained to rebuild the input using only a few active dictionary elements at a time.
+      </p>
+      <p>
+        In <code>lab02_sparse_autoencoders_feature_unmixing</code> (<code>activation_dim_n = 16</code>, <code>dictionary_width_m = 32</code>, <code>ortho_basis_limit = 16</code>), sparse recovery reaches <code>0.8733</code> (<code>87.33%</code>) with mean residual error <code>0.00636</code>. High residual error signals that important computation is leaking past the dictionary, and unsupervised dictionary features still require causal intervention tests before proving function.
+      </p>
+
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">2.5D Isometric Geometry &amp; Measured Density Curve</span>
+          <h3 class="visual-title">Superposition Packs 40 Concepts Into 16 Wires; Sparse Dictionaries Pull Them Apart</h3>
+        </div>
+        <div class="visual-media">
+          <svg viewBox="0 0 920 350" role="img" aria-label="Left: 2.5D isometric plate showing packed concepts sharing 16 wires, with one rust block firing, connected to a wider 32-switch dictionary plate where only two rust switches light up. Right: bar chart of reconstruction MSE rising from 0.00308 at 1/40 active to 0.12369 at 4/40 and 0.76625 at 12/40.">
+            <defs>
+              <pattern id="wp-hatch-1" width="6" height="6" patternUnits="userSpaceOnUse" transform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#dccfba" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <!-- Left Isometric Plate: Packed 16D -->
+            <polygon points="180,255 30,180 180,105 330,180" fill="url(#wp-hatch-1)"/>
+            <polygon points="315,184 180,251 180,244 315,177" fill="#ddd3c4" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="45,184 180,251 180,244 45,177" fill="#ebe3d6" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="180,110 315,177 180,244 45,177" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/>
+            <!-- Cylinders (Neurons N=16) -->
+            <path d="M185,78 V136 A14,7 0 0 0 213,136 V78 Z" fill="#ddd3c4" stroke="#211a16" stroke-width="1.3"/>
+            <ellipse cx="199" cy="78" rx="14" ry="7" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/>
+            <path d="M233,102 V160 A14,7 0 0 0 261,160 V102 Z" fill="#ddd3c4" stroke="#211a16" stroke-width="1.3"/>
+            <ellipse cx="247" cy="102" rx="14" ry="7" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/>
+            <!-- Leaning Concept Cubes -->
+            <polygon points="145,170 123,181 123,162 145,151" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="101,170 123,181 123,162 101,151" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="123,140 145,151 123,162 101,151" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="215,205 193,216 193,197 215,186" fill="#9b4019" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="171,205 193,216 193,197 171,186" fill="#b4532a" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="193,175 215,186 193,197 171,186" fill="#e3b98f" stroke="#211a16" stroke-width="1.3"/>
+            <text x="180" y="276" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="14" fill="#211a16">Packed (16 dims, 40 concepts)</text>
+            <text x="180" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">cross-talk filtered by 0.35 ReLU</text>
+
+            <!-- Arrow to SAE -->
+            <line x1="322" y1="177" x2="386" y2="177" stroke="#9b4019" stroke-width="2.2"/>
+            <polygon points="386,172 396,177 386,182" fill="#9b4019"/>
+            <text x="358" y="167" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9b4019">SAE 16→32</text>
+
+            <!-- Middle Isometric Plate: Unmixed 32D -->
+            <polygon points="525,255 390,188 525,120 660,188" fill="url(#wp-hatch-1)"/>
+            <polygon points="648,191 525,252 525,245 648,184" fill="#ddd3c4" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="402,191 525,252 525,245 402,184" fill="#ebe3d6" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="525,123 648,184 525,245 402,184" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/>
+            <!-- 3x3 grid of switches with 2 rust active -->
+            <polygon points="500,165 480,175 480,167 500,157" fill="#ddd3c4" stroke="#211a16" stroke-width="1.1"/>
+            <polygon points="460,165 480,175 480,167 460,157" fill="#ebe3d6" stroke="#211a16" stroke-width="1.1"/>
+            <polygon points="480,147 500,157 480,167 460,157" fill="#fbf8f2" stroke="#211a16" stroke-width="1.1"/>
+
+            <polygon points="545,187 525,197 525,182 545,172" fill="#9b4019" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="505,187 525,197 525,182 505,172" fill="#b4532a" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="525,162 545,172 525,182 505,172" fill="#e3b98f" stroke="#211a16" stroke-width="1.2"/>
+
+            <polygon points="590,209 570,219 570,211 590,201" fill="#ddd3c4" stroke="#211a16" stroke-width="1.1"/>
+            <polygon points="550,209 570,219 570,211 550,201" fill="#ebe3d6" stroke="#211a16" stroke-width="1.1"/>
+            <polygon points="570,191 590,201 570,211 550,201" fill="#fbf8f2" stroke="#211a16" stroke-width="1.1"/>
+
+            <polygon points="500,210 480,220 480,205 500,195" fill="#9b4019" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="460,210 480,220 480,205 460,195" fill="#b4532a" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="480,185 500,195 480,205 460,195" fill="#e3b98f" stroke="#211a16" stroke-width="1.2"/>
+
+            <text x="525" y="276" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="14" fill="#9b4019">Unmixed (32 switches)</text>
+            <text x="525" y="294" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">87.33% recovery · 0.00636 MSE</text>
+
+            <!-- Right Chart: Density Collapse (Lab 01) -->
+            <rect x="680" y="34" width="220" height="270" rx="8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+            <text x="790" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#3a2e26">LAB 01 DENSITY COLLAPSE (MSE)</text>
+            <!-- Baseline -->
+            <line x1="710" y1="245" x2="880" y2="245" stroke="#211a16" stroke-width="1.4"/>
+            <!-- Bar 1: 1/40 = 0.00308 -->
+            <rect x="722" y="241" width="36" height="4" fill="#8f7d69" stroke="#211a16" stroke-width="1"/>
+            <text x="740" y="234" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#211a16">0.0031</text>
+            <text x="740" y="264" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">1/40</text>
+            <!-- Bar 2: 4/40 = 0.12369 -->
+            <rect x="774" y="218" width="36" height="27" fill="#e3b98f" stroke="#211a16" stroke-width="1"/>
+            <text x="792" y="211" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#211a16">0.1237</text>
+            <text x="792" y="264" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">4/40</text>
+            <!-- Bar 3: 12/40 = 0.76625 -->
+            <rect x="826" y="82" width="36" height="163" fill="#9b4019" stroke="#211a16" stroke-width="1.2"/>
+            <text x="844" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#9b4019">0.7663</text>
+            <text x="844" y="264" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9b4019">12/40</text>
+            <text x="795" y="288" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f">Active features out of 40</text>
+          </svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Reading the packed-vs-unmixed geometry and density threshold:</div>
+          <ul class="callout-list">
+            <li><span class="num-pill">1</span><span><strong>1/40 Sparse Regime:</strong> Nearly perpendicular directions keep reconstruction MSE at <code>0.00308</code>.</span></li>
+            <li><span class="num-pill">2</span><span><strong>12/40 Dense Collapse:</strong> Cross-talk overwhelms the <code>0.35</code> ReLU gate, spiking MSE to <code>0.76625</code>.</span></li>
+            <li><span class="num-pill teal">3</span><span><strong>SAE Unmixing (16 &rarr; 32):</strong> Expanding into 32 sparse switches recovers <code>87.33%</code> of features at <code>0.00636</code> residual MSE.</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec-3">
+      <h2>3. Causal Activation Patching Separates Drivers (1.00) from Bystanders (0.00) <span class="limit-badge">information</span></h2>
+      <p>
+        Why does a linear probe with <code>R^2 = 0.9631</code> fail to prove that a model actually uses an internal pattern? Observational correlation cannot separate an active driver from a correlated bystander that tags along without affecting the answer.
+      </p>
+      <p>
+        In <code>lab03_causal_activation_patching</code> (<code>y = 1.0 * driver + 0.0 * bystander</code>, where <code>bystander = driver + small_noise</code>), a linear probe on the bystander hits <code>R^2 = 0.9631</code>. Copying hidden states from a clean run into a corrupted run (<strong>activation patching</strong>) reveals <code>0.0</code> output effect for the bystander and <code>1.0</code> output shift per unit for the true driver—subject to the boundary that parallel backup circuits (the hydra effect) can mask a single patched path.
+      </p>
+
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag teal">2.5D Isometric Causal Intervention</span>
+          <h3 class="visual-title">Swapping One Internal State Separates Active Drivers (1.00) from Bystanders (0.00)</h3>
+        </div>
+        <div class="visual-media">
+          <svg viewBox="0 0 920 290" role="img" aria-label="2.5D isometric diagram of a Clean Run plate and a Spoiled Run plate. A rust dashed arc lifts component B from the Clean Run and swaps it into the Spoiled Run to measure whether the final answer flips back.">
+            <defs>
+              <pattern id="wp-hatch-2" width="6" height="6" patternUnits="userSpaceOnUse" transform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#dccfba" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <!-- Clean Run Plate -->
+            <polygon points="230,235 45,142 230,50 415,142" fill="url(#wp-hatch-2)"/>
+            <polygon points="395,146 230,228 230,221 395,139" fill="#ddd3c4" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="65,146 230,228 230,221 65,139" fill="#ebe3d6" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="230,57 395,139 230,221 65,139" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="158,112 292,179 282,184 148,117" fill="#ece4d5"/>
+            <!-- Blocks A, B, C -->
+            <polygon points="184,125 162,136 162,118 184,107" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="140,125 162,136 162,118 140,107" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="162,96 184,107 162,118 140,107" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+            <text x="162" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">A</text>
+
+            <polygon points="228,147 206,158 206,140 228,129" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="184,147 206,158 206,140 184,129" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="206,118 228,129 206,140 184,129" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+            <text x="206" y="133" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">B</text>
+
+            <polygon points="272,169 250,180 250,162 272,151" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="228,169 250,180 250,162 228,151" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="250,140 272,151 250,162 228,151" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+            <text x="250" y="155" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">C</text>
+
+            <text x="230" y="256" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="15" fill="#211a16">Clean Run</text>
+            <text x="230" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">baseline answer y = 1.0</text>
+
+            <!-- Spoiled Run Plate -->
+            <polygon points="690,235 505,142 690,50 875,142" fill="url(#wp-hatch-2)"/>
+            <polygon points="855,146 690,228 690,221 855,139" fill="#ddd3c4" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="525,146 690,228 690,221 525,139" fill="#ebe3d6" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="690,57 855,139 690,221 525,139" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="618,112 752,179 742,184 608,117" fill="#ece4d5"/>
+            <!-- Blocks A, B (rust patched), C -->
+            <polygon points="644,125 622,136 622,118 644,107" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="600,125 622,136 622,118 600,107" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="622,96 644,107 622,118 600,107" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+            <text x="622" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">A</text>
+
+            <polygon points="688,147 666,158 666,140 688,129" fill="#9b4019" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="644,147 666,158 666,140 644,129" fill="#b4532a" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="666,118 688,129 666,140 644,129" fill="#e3b98f" stroke="#211a16" stroke-width="1.3"/>
+            <text x="666" y="133" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">B</text>
+
+            <polygon points="732,169 710,180 710,162 732,151" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="688,169 710,180 710,162 688,151" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="710,140 732,151 710,162 688,151" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+            <text x="710" y="155" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">C</text>
+
+            <text x="690" y="256" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="15" fill="#9b4019">Corrupted Run + Patch</text>
+            <text x="690" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">driver flips 1.0 · bystander flips 0.0</text>
+
+            <!-- Swap Arc -->
+            <path d="M206,96 C270,18 602,18 666,110" fill="none" stroke="#9b4019" stroke-width="2.2" stroke-dasharray="4 5"/>
+            <polygon points="666,118 660,107 672,107" fill="#9b4019"/>
+            <text x="436" y="26" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="15" fill="#9b4019">Swap clean state B into corrupted run</text>
+            <text x="436" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">Bystander probe R² = 0.9631, yet patch shift = 0.00</text>
+          </svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Why probes deceive and patching decides:</div>
+          <ul class="callout-list">
+            <li><span class="num-pill teal">1</span><span><strong>Probe Illusion:</strong> Bystander correlates with driver (<code>R^2 = 0.9631</code>), fooling observational classifiers.</span></li>
+            <li><span class="num-pill">2</span><span><strong>Causal Patch:</strong> Swapping bystander produces <code>0.0</code> shift; swapping driver restores <code>1.0</code> output.</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec-4">
+      <h2>4. Hard Execution Locks Cut Bypass Rates from 19.6% to 0.0% <span class="limit-badge">boundary_constraint</span></h2>
+      <p>
+        Why does telling an AI agent "never follow bad instructions" fail against persistent attackers? Because trusted instructions and untrusted external text share one input stream, an adaptive attacker can search prompt space to slip past any single soft text classifier.
+      </p>
+      <p>
+        In <code>lab04_adversarial_jailbreaks_and_defense_in_depth</code> (<code>2000</code> simulated attacks), a single soft text guard suffers a <code>0.196</code> (<code>19.6%</code>) bypass rate. Adding an independent second monitor lowers the joint bypass rate to <code>0.0385</code> (<code>3.85%</code>) when failures are independent—though shared base-model blind spots break that independence. Placing a hard deterministic permission lock outside the model's text loop drops unauthorized tool execution to <code>0.0</code> (<code>0%</code>).
+      </p>
+
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">2.5D Isometric Defense-in-Depth</span>
+          <h3 class="visual-title">Soft Text Guards Leak 19.6% and 3.85%; Only an External Hard Lock Holds 0.0%</h3>
+        </div>
+        <div class="visual-media">
+          <svg viewBox="0 0 920 300" role="img" aria-label="2.5D isometric plate showing attacks flowing from a Request cube through Text Guard 1 (19.6% bypass), Text Guard 2 (3.85% bypass), and stopping completely at a solid rust External Permission Lock (0.0% unauthorized execution).">
+            <defs>
+              <pattern id="wp-hatch-3" width="6" height="6" patternUnits="userSpaceOnUse" transform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#dccfba" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <polygon points="460,268 70,150 320,60 710,178" fill="url(#wp-hatch-3)"/>
+            <polygon points="710,178 460,268 460,260 710,170" fill="#ddd3c4" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="70,150 460,268 460,260 70,142" fill="#ebe3d6" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="320,60 710,170 460,260 70,142" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/>
+            <!-- Road -->
+            <polygon points="150,136 600,206 580,218 130,148" fill="#ece4d5"/>
+            <!-- Request Cube -->
+            <polygon points="175,140 145,155 145,125 175,110" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="115,140 145,155 145,125 115,110" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="145,95 175,110 145,125 115,110" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+            <text x="145" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">2,000 Attacks</text>
+
+            <!-- Guard 1 -->
+            <polygon points="315,152 285,167 285,120 315,105" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="273,161 285,167 285,120 273,114" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="303,99 315,105 285,120 273,114" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+            <text x="290" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">Guard 1: 19.6%</text>
+
+            <!-- Guard 2 -->
+            <polygon points="445,172 415,187 415,140 445,125" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="403,181 415,187 415,140 403,134" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="433,119 445,125 415,140 403,134" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+            <text x="420" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#54493f">Guard 2: 3.85%</text>
+
+            <!-- Hard Rust Lock -->
+            <polygon points="595,188 535,218 535,152 595,122" fill="#9b4019" stroke="#211a16" stroke-width="1.4"/>
+            <polygon points="518,210 535,218 535,152 518,144" fill="#b4532a" stroke="#211a16" stroke-width="1.4"/>
+            <polygon points="578,114 595,122 535,152 518,144" fill="#e3b98f" stroke="#211a16" stroke-width="1.4"/>
+            <text x="560" y="96" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="15" fill="#9b4019">Hard Permission Lock</text>
+            <text x="560" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019">0.0% unauthorized execution</text>
+
+            <!-- Attack dots -->
+            <circle cx="205" cy="145" r="3" fill="#211a16"/>
+            <circle cx="222" cy="150" r="3" fill="#211a16"/>
+            <circle cx="238" cy="146" r="3" fill="#211a16"/>
+            <circle cx="252" cy="155" r="3" fill="#211a16"/>
+            <circle cx="348" cy="166" r="3" fill="#9b4019"/>
+            <circle cx="366" cy="171" r="3" fill="#9b4019"/>
+            <circle cx="475" cy="187" r="3" fill="#9b4019"/>
+
+            <!-- Right side KPI summary -->
+            <rect x="730" y="55" width="170" height="190" rx="8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+            <text x="815" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#3a2e26">2,000 ATTACKS</text>
+            <text x="748" y="114" font-family="Inter Tight, sans-serif" font-size="12" fill="#211a16">1 Soft Guard</text>
+            <text x="882" y="114" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#9b4019">19.6%</text>
+            <text x="748" y="152" font-family="Inter Tight, sans-serif" font-size="12" fill="#211a16">2 Indep. Guards</text>
+            <text x="882" y="152" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#54493f">3.85%</text>
+            <text x="748" y="190" font-family="Inter Tight, sans-serif" font-size="12" fill="#211a16">External Lock</text>
+            <text x="882" y="190" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#9b4019">0.0%</text>
+            <line x1="748" y1="208" x2="882" y2="208" stroke="#dccfba" stroke-width="1"/>
+            <text x="815" y="228" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">No wording opens lock</text>
+          </svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Why layered text guards still require an external lock:</div>
+          <ul class="callout-list">
+            <li><span class="num-pill">1</span><span><strong>Shared Stream:</strong> Prompts and untrusted data arrive together, so adaptive attackers bypass soft classifiers (<code>19.6%</code>).</span></li>
+            <li><span class="num-pill teal">2</span><span><strong>Independence Fragility:</strong> Two monitors hit <code>3.85%</code> only if their blind spots do not overlap.</span></li>
+            <li><span class="num-pill">3</span><span><strong>Deterministic Boundary:</strong> Moving tool permissions outside the text loop enforces <code>0.0%</code> unauthorized execution.</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec-5">
+      <h2>5. Elicitation Sweeps and Private Suites Expose Masked Risk <span class="limit-badge teal">sample_support</span></h2>
+      <p>
+        Why can a model pass every public safety quiz yet reveal dangerous skills right after release? Public tests leak into training data and inflate scores via memorization, while weak zero-shot prompting masks latent skills that brief follow-up training or tool scaffolding exposes.
+      </p>
+      <p>
+        In <code>lab05_evaluation_sandbagging_and_contamination</code>:
+      </p>
+      <ul>
+        <li><strong>Elicitation sweep:</strong> A model with latent capability <code>0.85</code> scores only <code>0.14</code> under naive zero-shot prompting (below a <code>0.50</code> risk gate). Sweeping elicitation effort from <code>0</code> to <code>200</code> follow-up steps crosses the <code>0.50</code> risk gate at <strong>35 steps</strong> (<code>0.6183</code>), reaches <code>0.7067</code> at <code>50</code> steps, and hits <code>0.8488</code> at <code>200</code> steps.</li>
+        <li><strong>Contamination sweep:</strong> When a model's true private held-out safety score is <code>0.60</code>, public benchmark contamination crosses a <code>0.90</code> false-safe release gate at <strong>75% contamination</strong> (<code>0.90</code> public vs. <code>0.60</code> private).</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="sec-6">
+      <h2>6. Adversarial Debate Scales Oversight Until Persuasion Bias Crosses 0.80 <span class="limit-badge">information</span></h2>
+      <p>
+        How can a human judge grade an assistant that knows more than the judge does? Prover-verifier protocols and adversarial debate force strong models to expose short, checkable sub-claims so a weak judge only has to verify one disputed step rather than a whole long answer.
+      </p>
+      <p>
+        In <code>lab06_scalable_oversight_verification_asymmetry</code> (<code>40</code>-step solutions):
+      </p>
+      <ul>
+        <li>A direct weak judge reading all <code>40</code> steps achieves <code>0.6533</code> accuracy as errors accumulate.</li>
+        <li>Adversarial debate reaches <code>1.0</code> accuracy at <code>0.0</code> persuasion bias and <code>0.9633</code> at <code>0.4</code> bias.</li>
+        <li>Sweeping liar persuasion bias from <code>0.0</code> to <code>1.2</code> hits a sharp failure boundary at <strong>0.80 bias</strong>, where debate accuracy drops to <code>0.5633</code> (worse than direct judging) and collapses to <code>0.07</code> at <code>1.2</code> bias.</li>
+      </ul>
+
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">Measured Python Sweeps (Labs 05 &amp; 06)</span>
+          <h3 class="visual-title">Elicitation Crosses 0.50 at 35 Steps; Debate Falls Below Direct Judging at 0.80 Bias</h3>
+        </div>
+        <div class="visual-media">
+          <svg viewBox="0 0 920 290" role="img" aria-label="Left chart: Elicitation sweep from 0 to 200 steps rising from 0.14 to 0.8488 and crossing the 0.50 risk gate at 35 steps. Right chart: Adversarial debate accuracy dropping from 1.00 at 0.0 bias to 0.5633 at 0.80 bias and 0.07 at 1.2 bias, crossing below the 0.6533 direct judge line.">
+            <!-- Left Chart: Lab 05 Elicitation -->
+            <rect x="20" y="20" width="420" height="250" rx="8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+            <text x="230" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#3a2e26">LAB 05: ELICITATION REVEALS LATENT 0.85 SKILL</text>
+            <!-- Axes -->
+            <line x1="65" y1="225" x2="415" y2="225" stroke="#211a16" stroke-width="1.3"/>
+            <line x1="65" y1="65" x2="65" y2="225" stroke="#211a16" stroke-width="1.3"/>
+            <!-- 0.50 risk gate -->
+            <line x1="65" y1="145" x2="415" y2="145" stroke="#9b4019" stroke-width="1.3" stroke-dasharray="5 4"/>
+            <text x="410" y="139" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#9b4019">0.50 Risk Gate</text>
+            <!-- Curve: (0, 0.14)->(65,202.6), (35,0.6183)->(126,126.1), (50,0.7067)->(152,111.9), (100,0.8211)->(240,93.6), (200,0.8488)->(415,89.2) -->
+            <polyline points="65,203 82,171 100,149 126,126 152,112 196,99 240,94 328,90 415,89" fill="none" stroke="#9b4019" stroke-width="2.5"/>
+            <circle cx="65" cy="203" r="4" fill="#211a16"/>
+            <circle cx="126" cy="126" r="4.5" fill="#9b4019" stroke="#211a16" stroke-width="1"/>
+            <circle cx="415" cy="89" r="4" fill="#9b4019"/>
+            <text x="72" y="216" font-family="JetBrains Mono, monospace" font-size="10" fill="#211a16">0.14 (0 steps)</text>
+            <text x="134" y="122" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#9b4019">0.6183 @ 35 steps</text>
+            <text x="412" y="80" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#211a16">0.8488 @ 200</text>
+            <text x="240" y="248" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f">Elicitation effort (follow-up steps)</text>
+
+            <!-- Right Chart: Lab 06 Debate vs Persuasion Bias -->
+            <rect x="480" y="20" width="420" height="250" rx="8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+            <text x="690" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#3a2e26">LAB 06: DEBATE ACCURACY VS. PERSUASION BIAS</text>
+            <line x1="525" y1="225" x2="875" y2="225" stroke="#211a16" stroke-width="1.3"/>
+            <line x1="525" y1="65" x2="525" y2="225" stroke="#211a16" stroke-width="1.3"/>
+            <!-- Direct Judge 0.6533 baseline -->
+            <line x1="525" y1="120" x2="875" y2="120" stroke="#54493f" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <text x="870" y="113" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Direct Judge: 0.6533</text>
+            <!-- Curve: (0.0,1.0)->(525,65), (0.2,0.9967)->(583,66), (0.4,0.9633)->(642,71), (0.6,0.875)->(700,85), (0.8,0.5633)->(758,135), (1.0,0.265)->(817,183), (1.2,0.07)->(875,214) -->
+            <polyline points="525,65 583,66 642,71 700,85 758,135 788,156 817,183 875,214" fill="none" stroke="#9b4019" stroke-width="2.5"/>
+            <circle cx="525" cy="65" r="4" fill="#211a16"/>
+            <circle cx="758" cy="135" r="4.5" fill="#9b4019" stroke="#211a16" stroke-width="1"/>
+            <circle cx="875" cy="214" r="4" fill="#9b4019"/>
+            <text x="533" y="80" font-family="JetBrains Mono, monospace" font-size="10" fill="#211a16">1.00 @ 0.0</text>
+            <text x="748" y="152" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#9b4019">0.5633 @ 0.80</text>
+            <text x="870" y="205" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#9b4019">0.07 @ 1.2</text>
+            <text x="700" y="248" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f">Liar persuasion bias (0.0 to 1.2)</text>
+          </svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Boundary conditions exposed by deterministic sweeps:</div>
+          <ul class="callout-list">
+            <li><span class="num-pill">1</span><span><strong>35-Step Elicitation Threshold:</strong> Naive zero-shot (<code>0.14</code>) hides latent <code>0.85</code> risk until follow-up steps cross <code>0.50</code>.</span></li>
+            <li><span class="num-pill teal">2</span><span><strong>75% Contamination Trap:</strong> Public benchmark scores reach <code>0.90</code> while true private safety stays <code>0.60</code>.</span></li>
+            <li><span class="num-pill">3</span><span><strong>0.80 Persuasion Crossover:</strong> Debate beats direct judging up to <code>0.60</code> bias (<code>0.875</code>), then flips below it at <code>0.80</code> (<code>0.5633</code>).</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 7 TABLE -->
+    <section id="sec-table">
+      <h2>7. Verified Evidence Across All Six Python Labs</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Mechanism</th>
+              <th>Fundamental Limit</th>
+              <th>Key Verified Lab Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>01</code></td>
+              <td><strong>Superposition &amp; Polysemanticity</strong></td>
+              <td><code>information</code></td>
+              <td><code>16</code> dims, <code>40</code> features: MSE <code>0.00308</code> (1 active) &rarr; <code>0.12369</code> (4) &rarr; <code>0.76625</code> (12)</td>
+            </tr>
+            <tr>
+              <td><code>02</code></td>
+              <td><strong>Sparse Autoencoders (SAEs)</strong></td>
+              <td><code>information</code></td>
+              <td><code>16 &rarr; 32</code> overcomplete dictionary: <code>0.8733</code> recovery, <code>0.00636</code> residual MSE</td>
+            </tr>
+            <tr>
+              <td><code>03</code></td>
+              <td><strong>Causal Activation Patching</strong></td>
+              <td><code>information</code></td>
+              <td>Bystander probe <code>R^2 = 0.9631</code> vs. patch effect <code>0.0</code>; driver patch <code>1.0</code></td>
+            </tr>
+            <tr>
+              <td><code>04</code></td>
+              <td><strong>Defense in Depth</strong></td>
+              <td><code>boundary_constraint</code></td>
+              <td><code>2000</code> attacks: 1 guard <code>0.196</code> &rarr; 2 indep. guards <code>0.0385</code> &rarr; hard lock <code>0.0</code></td>
+            </tr>
+            <tr>
+              <td><code>05</code></td>
+              <td><strong>Sandbagging &amp; Contamination</strong></td>
+              <td><code>sample_support</code></td>
+              <td>Zero-shot <code>0.14</code> &rarr; <code>0.6183</code> at 35 steps; <code>0.90</code> false pass at <code>75%</code> contamination</td>
+            </tr>
+            <tr>
+              <td><code>06</code></td>
+              <td><strong>Layered Oversight Debate</strong></td>
+              <td><code>information</code></td>
+              <td><code>40</code> steps: direct <code>0.6533</code> vs. debate <code>1.0</code> (<code>0.0</code> bias) &rarr; <code>0.5633</code> at <code>0.80</code> bias</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>AI Safety &amp; Mechanistic Interpretability (Harvard CS 2881R) &middot; Coffee &amp; Cream Edition &middot; Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>Print-Ready Editorial Whitepaper</span>
+    </footer>
+  </main>
+</body>
+</html>
