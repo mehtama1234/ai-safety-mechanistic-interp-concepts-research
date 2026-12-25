@@ -1,14 +1,21 @@
 {
   "files": {
-    "earlier-index.html": "99ba8d86c57db4847c6ff9df8d45088975ffeb70550d2c9eb6c3851befb93f5d",
-    "earlier-sources.html": "f8be2aeccb30c4bf0cb08b0097e395588f55e147872466c2a46ce8164c6cd867",
-    "experiments.html": "b87c8a5f3de01bb8f2ea5ba1972537d1b3216788ef8253fb07c3a87d18715b2e",
-    "packet-adversarial-jailbreaks-and-defense-in-depth.html": "6a13a9927745ccff1b7bb195ec09c20a7e2d4046c536479e513f0bc60d358860",
-    "packet-causal-activation-patching.html": "967c1f6276cef50c3b04ed1e1e888720b88220baead13c682393445413f8254d",
-    "packet-evaluation-sandbagging-and-contamination.html": "0792b811a58894f1d0f54fcba17ace8f165219d6ced010956db2e4ee5670adc4",
-    "packet-scalable-oversight-verification-asymmetry.html": "6e31a5ca64404aac11824a5c6c2b7b820eecf9c5cf6631741d5e47239c329b61",
-    "packet-sparse-autoencoders-feature-unmixing.html": "408452ad7d9b229b8b68177d8c538573ea08290a1a8d1e5fc28145d573038048",
-    "packet-superposition-and-polysemanticity.html": "43d9e3fa0c93dc564a3dc09e86ab8b4d018fc600fad83fc8f05328d717d620f8",
-    "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f"
+    "earlier-index.html": "41b2cec947447cf5db687ec3654021ae5051cbffb057f8b4da931ea7581d19c4",
+    "earlier-sources.html": "566f910277d7160c57668a0af0059b06818deffc74c172e911a1424ab5fb06c6",
+    "experiments.html": "c2345ebffde57c74df94eb73275a5db7fdd586fdd7a743b966af4c6e755130d6",
+    "index.html": "eea218a12c99a370eee747b4a95431db29055e5290b9b3ffee7ff1096da6aab5",
+    "learn.html": "744a6da2ad2313eea76a80235642c8bdd6cac0d50d51c59af251f38be03aefdc",
+    "packet-adversarial-jailbreaks-and-defense-in-depth.html": "e069332f1defe1c332e1e4dc28bf8c641e61c07e2dada839c0e91cd8ae8d42ca",
+    "packet-causal-activation-patching.html": "1867a9b13b44b87a3924b33ef925fcbb243128e411a083c945456cd938e6c87a",
+    "packet-evaluation-sandbagging-and-contamination.html": "44928b5825e093fc2ac14fd9067372c1fa33024d8ddc095c21261813a659d0af",
+    "packet-scalable-oversight-verification-asymmetry.html": "6620f38e4cdd0f4d3c6f87fb7d449dbd3904e70716c0964b999bb38e2a52654e",
+    "packet-sparse-autoencoders-feature-unmixing.html": "1fbd7b3b7bbd3033ef2b4ad09d5da32459edd8f7a17e56ede79222dce49b57af",
+    "packet-superposition-and-polysemanticity.html": "e6cf4edb734c7772f57fcc968727574b1dfa6c6ba71c245376a3b0fa5dd07a37",
+    "reader.css": "fdba59f5e62350ceea0e86e1e8ba8f24c681e04fae250b33034db669bc95c710",
+    "site.json": "7dcaa5db1948e6cb5291e1ebbb29de8e542a2039bb288089c4d9e03afb4f5e41",
+    "sources.html": "c75cc6c319a8fa38714170a76d7b0b149125e0f3e4c1f4fa0c0ecfce49e2b647",
+    "unit-1.html": "033f135ca7a070b646cb78660ffcd4585e8b2da88a6adc1ad603abfe8ba27c23",
+    "unit-2.html": "a67d13d3ffd5f79cb0ffa2252b23989e4ac055dd7f701a599c04ff6850dff3b9",
+    "unit-3.html": "0885e3439313261fd63054c3de901a450ce8e97c37ffe9ec5c59aec48c8152bc"
   }
 }

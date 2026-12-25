@@ -78,7 +78,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">ai-safety-mechanistic-interp-concepts-research<small>Signal-Desk OS · First-Principles Active Learning Workbench</small></div>
+  <div class="brand">AI Safety &amp; Mechanistic Interpretability<small>First-Principles Active Learning Workbench</small></div>
   <div class="themes" role="group" aria-label="Color theme">
     <button type="button" data-set-theme="research-dark" aria-pressed="true">Dark</button>
     <button type="button" data-set-theme="research" aria-pressed="false">Paper</button>
@@ -87,7 +87,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
 </header>
 <main class="wrap">
   <section class="panel panel--accent">
-    <p class="eyebrow">Generated 2026-12-09 · Recall-first MML &amp; 5-Rung Why-Ladder</p>
+    <p class="eyebrow">Plain Words First · 5-Rung Why-Ladder</p>
     <h1>AI Safety & Mechanistic Interpretability — Active Learning Guide</h1>
     <div class="meta" id="summary-line">Explore why models hide features, how we unmix them, and where oversight breaks · Press / to search</div>
     <div class="bar" aria-label="Local mastery progress"><span id="mastery-bar" style="width:0%"></span></div>
@@ -141,7 +141,7 @@ function updateMasteryUI() {
   const graded = Object.keys(mastery).length;
   document.getElementById("mastery-bar").style.width = Math.round((strong / total) * 100) + "%";
   document.getElementById("summary-line").textContent =
-    `${DATA.packets.length} validated MML packets · ${DATA.labs.length} Zero-GPU labs · ${strong} strong / ${graded} self-graded`;
+    `${strong} strong / ${graded} self-graded mastery checks · ${DATA.labs.length} verified experiments`;
 }
 
 function renderLimitPills() {
