@@ -94,7 +94,7 @@ Mechanism 05 · Evaluation Limits · Slide 06
 
 <!-- Slide 7 -->
 
-Mechanism 06 · Scalable Oversight · Slide 07
+Mechanism 06 · Layered Oversight · Slide 07
 
 ## Adversarial Debate Scales Oversight Until Persuasion Bias Crosses 0.80
 

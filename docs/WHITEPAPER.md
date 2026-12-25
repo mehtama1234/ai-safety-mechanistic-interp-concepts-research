@@ -65,4 +65,4 @@ In `lab06_scalable_oversight_verification_asymmetry` (`40`-step solutions):
 | 03 | **Causal Activation Patching** | `information` | Bystander probe `R^2 = 0.9631` vs. patch effect `0.0`; driver patch `1.0` |
 | 04 | **Defense in Depth** | `boundary_constraint` | `2000` attacks: 1 guard `0.196` → 2 indep. guards `0.0385` → hard lock `0.0` |
 | 05 | **Sandbagging & Contamination** | `sample_support` | Zero-shot `0.14` → `0.6183` at 35 steps; `0.90` false pass at `75%` contamination |
-| 06 | **Scalable Oversight Debate** | `information` | `40` steps: direct `0.6533` vs. debate `1.0` (`0.0` bias) → `0.5633` at `0.80` bias |
+| 06 | **Layered Oversight Debate** | `information` | `40` steps: direct `0.6533` vs. debate `1.0` (`0.0` bias) → `0.5633` at `0.80` bias |

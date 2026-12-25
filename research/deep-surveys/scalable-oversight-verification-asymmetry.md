@@ -11,7 +11,7 @@
 **Why can a human judge reliably grade an assistant that knows more about a complex topic than the judge does, and when does that oversight break?**
 
 The local course synthesis (`analysis/why-ladder/scalable-oversight-verification-asymmetry.json`) explains this through **prover-verifier asymmetry**:
-- **What changed:** Scalable oversight protocols (debate, recursive decomposition, prover-verifier games) force strong models to expose short checkable sub-claims or critique each other for a weaker human judge.
+- **What changed:** Layered oversight protocols (debate, recursive decomposition, prover-verifier games) force strong models to expose short checkable sub-claims or critique each other for a weaker human judge.
 - **Why it helps:** When finding a flaw is easier than producing the whole solution from scratch, adversarial critique surfaces hidden errors that a weak judge would never spot alone.
 - **Fundamental limit (`information`):** As AI tasks surpass human speed and domain depth, naive human reading of long outputs breaks down unless verification scales faster than generation.
 

@@ -39,7 +39,7 @@
       <div class="sd-box">
         <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Safety engineering pairs refusal training with independent input/output monitors, sandboxed tool permissions, and least-privilege execution boundaries instead of relying on prompt refusal alone.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>An adaptive attacker can search vast prompt spaces to bypass any single soft text classifier, whereas hard execution boundaries still block unauthorized actions even if the model is fooled.</p></div>
-        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (boundary_constraint)</div><p>Language models share one token stream for trusted instructions and untrusted data, creating a permanent prompt-injection surface.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (boundary_constraint)</div><p>Language models share one word stream for trusted instructions and untrusted data, creating a permanent prompt-injection surface.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Locking a bank vault with both a security guard at the door and a physical steel safe inside, so tricking the guard still cannot open the safe without the key.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If every safety layer uses the same base language model with the same blind spot, one shared attack string bypasses all layers at once.</p></div>
       </div>
@@ -53,13 +53,13 @@
         <p><strong>Same mechanism:</strong> Trusted control and untrusted data share one stream; a hard deterministic permission lock (human approval or read-only scope) must sit outside the model.</p>
         <p><strong>Strong answer:</strong> Identifies the control/data mixing flaw and adds deterministic least-privilege tool boundaries and human confirmation outside the model&#x27;s text loop.</p>
         <p><strong>Partial answer:</strong> Suggests strengthening the system prompt or adding a second LLM filter without adding hard execution boundaries.</p>
-        <p><strong>Misconception:</strong> Believes better refusal fine-tuning eliminates prompt injection completely.</p>
+        <p><strong>Misconception:</strong> Believes better refusal training eliminates prompt injection completely.</p>
       </div>
     </section>
     <section class="sd-section">
       <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
       <div class="sd-box">
-        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Prompt injection</strong></td><td>Untrusted data hijacking model behavior because instructions and data share one token stream.</td></tr><tr><td><strong>Defense in depth (least privilege)</strong></td><td>Enforcing independent deterministic capability boundaries outside the model so a fooled model cannot cause severe harm.</td></tr></tbody></table>
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Prompt injection</strong></td><td>Untrusted data hijacking model behavior because instructions and data share one word stream.</td></tr><tr><td><strong>Defense in depth (least privilege)</strong></td><td>Enforcing independent deterministic capability boundaries outside the model so a fooled model cannot cause severe harm.</td></tr></tbody></table>
         <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/harvard-cs2881-home.html</code> (SHA-256: <code>70ad6df9a917fcda...</code>, scope: <code>selected_sections_read</code>)</p>
         <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
         <p><strong>Evidence boundaries:</strong> Covers adversarial security principles from Harvard CS 2881; assumes deterministic sandboxes are correctly isolated.</p>
