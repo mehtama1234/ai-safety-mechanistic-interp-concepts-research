@@ -1,6 +1,6 @@
 # Adversarial Debate Scales Human Oversight Only While Refutation Beats Persuasion Bias
 
-> **Repository:** `ai-safety-mechanistic-interp-concepts-research`  
+> **Repository:** AI Safety & Mechanistic Interpretability  
 > **Topic Slug:** `scalable-oversight-verification-asymmetry`  
 > **Review Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`  
 > **Primary Local Sources:**  

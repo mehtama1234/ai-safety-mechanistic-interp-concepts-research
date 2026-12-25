@@ -1,6 +1,6 @@
 # Causal Activation Patching Separates Active Drivers from Correlated Bystanders
 
-> **Repository:** `ai-safety-mechanistic-interp-concepts-research`  
+> **Repository:** AI Safety & Mechanistic Interpretability  
 > **Topic Slug:** `causal-activation-patching`  
 > **Review Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`  
 > **Primary Local Sources:**  

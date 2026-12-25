@@ -1,6 +1,6 @@
 # Held-Out Private Suites and Elicitation Sweeps Expose Masked Risk Missed by Static Quizzes
 
-> **Repository:** `ai-safety-mechanistic-interp-concepts-research`  
+> **Repository:** AI Safety & Mechanistic Interpretability  
 > **Topic Slug:** `evaluation-sandbagging-and-contamination`  
 > **Review Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`  
 > **Primary Local Sources:**  

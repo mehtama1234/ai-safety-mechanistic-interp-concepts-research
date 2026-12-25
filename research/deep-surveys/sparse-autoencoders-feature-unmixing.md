@@ -1,6 +1,6 @@
 # Sparse Autoencoders Untangle Mixed Activations Into Individual Readable Features
 
-> **Repository:** `ai-safety-mechanistic-interp-concepts-research`  
+> **Repository:** AI Safety & Mechanistic Interpretability  
 > **Topic Slug:** `sparse-autoencoders-feature-unmixing`  
 > **Review Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`  
 > **Primary Local Sources:**  

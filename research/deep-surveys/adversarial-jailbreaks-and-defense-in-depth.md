@@ -1,6 +1,6 @@
 # Hard Execution Locks Contain Adaptive Prompt Attacks That Bypass Soft Text Guards
 
-> **Repository:** `ai-safety-mechanistic-interp-concepts-research`  
+> **Repository:** AI Safety & Mechanistic Interpretability  
 > **Topic Slug:** `adversarial-jailbreaks-and-defense-in-depth`  
 > **Review Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`  
 > **Primary Local Sources:**  

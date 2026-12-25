@@ -1,6 +1,6 @@
 # From Hidden Neuron Tangling to Hard Execution Locks in AI Safety
 
-> **Repository:** `ai-safety-mechanistic-interp-concepts-research`  
+> **Repository:** AI Safety & Mechanistic Interpretability  
 > **Review Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`  
 > **Primary Source:** `raw-material/sources/harvard-cs2881-home.html` (`sha256: 70ad6df9a917fcdafbd83415bb8379d9cf73648697a418371d724af3c116ffec`, `selected_sections_read`)  
 
@@ -56,7 +56,7 @@ In `lab06_scalable_oversight_verification_asymmetry` (`40`-step solutions):
 - Adversarial debate reaches `1.0` accuracy at `0.0` persuasion bias and `0.9633` at `0.4` bias.
 - Sweeping liar persuasion bias from `0.0` to `1.2` hits a sharp failure boundary at **0.80 bias**, where debate accuracy drops to `0.5633` (worse than direct judging) and collapses to `0.07` at `1.2` bias.
 
-## Reproducible Verification Ledger Across All 6 Safety Mechanisms
+## How Every Safety Experiment Tests What Models Actually Do
 
 | # | Mechanism | Fundamental Limit | Key Verified Lab Result |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Sparse Superposition Packs More Concepts Than Neurons by Using Nearly Perpendicular Directions
 
-> **Repository:** `ai-safety-mechanistic-interp-concepts-research`  
+> **Repository:** AI Safety & Mechanistic Interpretability  
 > **Topic Slug:** `superposition-and-polysemanticity`  
 > **Review Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`  
 > **Primary Local Sources:**  
